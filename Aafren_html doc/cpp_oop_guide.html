@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ OOP Guide - Slides and Program Flow</title>
+<style>
+:root{--bg:#ffffff;--fg:#111827;--muted:#6b7280;--border:#d1d5db;--accent:#2563eb;--on-accent:#ffffff;--surface:#f3f4f6;--success:#16a34a;--warning:#d97706;--danger:#dc2626;--s1:#2563eb;--s2:#16a34a;--s3:#d97706;--s4:#9333ea}
+body.dark{--bg:#0f172a;--fg:#e5e7eb;--muted:#9ca3af;--border:#334155;--accent:#60a5fa;--on-accent:#0f172a;--surface:#1e293b;--success:#4ade80;--warning:#fbbf24;--danger:#f87171;--s1:#60a5fa;--s2:#4ade80;--s3:#fbbf24;--s4:#c084fc}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#app{max-width:1150px;margin:0 auto;padding:14px 18px 0;font-size:18px;line-height:1.6}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.top h1{font-size:20px;margin:0 12px 0 0}
+.btn{background:var(--surface);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer;font-weight:600}
+.btn.pri,.btn.sel{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.spacer{flex:1}
+.view{display:none}.view.on{display:block}
+.sticky{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--border);padding:10px 0 12px;margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:5}
+.bar{height:5px;background:var(--surface);border-radius:3px;overflow:hidden;width:100%}
+.bar div{height:100%;background:var(--accent);transition:width .2s}
+select{background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:7px;font-size:14px;max-width:300px}
+.count{font-weight:700;min-width:70px;text-align:center}
+.slide{display:none;min-height:60vh}.slide.active{display:block}
+.part{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0}
+.slide h3{font-size:30px;margin:2px 0 14px;color:var(--accent)}
+.slide ul{margin:6px 0 10px;padding-left:24px}.slide li{margin:5px 0}
+pre{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:16px;line-height:1.5;overflow-x:auto;margin:10px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+p code,li code,td code,.ex code,.box code,.card code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:.88em}
+.c{color:var(--muted)}
+.box{border-left:5px solid var(--accent);background:var(--surface);padding:10px 14px;border-radius:6px;margin:12px 0}
+.warn{border-left-color:var(--warning)}.bad{border-left-color:var(--danger)}.good{border-left-color:var(--success)}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:17px}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface)}
+.tw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.card b{display:block;font-size:19px;margin-bottom:4px}
+.s1{border-top:5px solid var(--s1)}.s2{border-top:5px solid var(--s2)}.s3{border-top:5px solid var(--s3)}.s4{border-top:5px solid var(--s4)}
+.steps{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.step{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--border);border-radius:8px;padding:8px 12px;background:var(--surface)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.out{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:15px;color:var(--success)}
+.memrow{display:flex;flex-wrap:wrap;margin:10px 0;font-size:16px}
+.memrow div{padding:10px 12px;border:2px solid var(--border)}
+.m1{background:var(--surface)}.m2{border-color:var(--accent)!important}
+svg .bx{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+svg .bxr{fill:var(--surface);stroke:var(--danger);stroke-width:2}
+svg .bxg{fill:var(--surface);stroke:var(--success);stroke-width:2}
+svg text{fill:var(--fg);font-size:13px;font-family:system-ui,sans-serif}
+svg line{stroke:var(--muted);stroke-width:1.5}
+svg .tr{fill:var(--danger);font-weight:700}svg .tg{fill:var(--success);font-weight:700}
+.big{font-size:21px}
+.ftabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.panel{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--bg);margin-bottom:12px}
+.ptitle{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;font-weight:700}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;overflow-x:auto}
+.ln{white-space:pre;padding:4px 8px;border-left:4px solid transparent;border-radius:4px;color:var(--muted)}
+.ln span{display:inline-block;width:26px;opacity:.7}
+.ln.cur{background:var(--surface);border-left-color:var(--accent);color:var(--fg);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:800px){.two{grid-template-columns:1fr}}
+.tree{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.node{min-width:120px;text-align:center;padding:8px 12px;border-radius:8px;border:2px solid var(--border);background:var(--surface);color:var(--muted);font-weight:600;font-size:15px;transition:all .2s}
+.node.built{border-color:var(--success);color:var(--fg)}
+.node.built::after{content:" \2713";color:var(--success)}
+.node.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);transform:scale(1.07)}
+.up{color:var(--muted);font-size:13px;line-height:1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px;justify-content:center}
+.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.memp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px dashed var(--border);white-space:pre-wrap;min-height:80px}
+.ex{margin:0 0 12px;padding:12px 14px;border-left:5px solid var(--accent);background:var(--surface);border-radius:6px;font-size:19px;min-height:60px}
+.con{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;min-height:60px}
+.con div{padding:1px 0}
+.con .new{color:var(--success);font-weight:700}
+.con .empty{color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="top">
+  <h1>C++ OOP Guide</h1>
+  <button type="button" class="btn sel" id="v-slides">Slides</button>
+  <button type="button" class="btn" id="v-flow">Program Flow</button>
+  <span class="spacer"></span>
+  <button type="button" class="btn" id="zoom-out" title="Smaller">A&minus;</button>
+  <button type="button" class="btn" id="zoom-in" title="Bigger">A+</button>
+  <button type="button" class="btn" id="theme">Dark mode</button>
+  <button type="button" class="btn" id="full">Full screen</button>
+</div>
+
+<!-- ====================== SLIDES ====================== -->
+<div class="view on" id="slides">
+
+<section class="slide active">
+<p class="part">Start</p>
+<h3>C++ OOP: The Complete Guide</h3>
+<p class="big">Every concept is explained with <b>your own program</b> (Employee, Developer, Director).</p>
+<div class="box">Press <b>&rarr;</b> / <b>&larr;</b> or click <b>Next</b>. Use the dropdown at the bottom to jump. Switch to <b>Program Flow</b> at the top to see the code run step by step.</div>
+<div class="grid">
+<div class="card s1"><b>Basics</b>Class, Object, 4 Pillars, Access specifiers</div>
+<div class="card s2"><b>Life of an object</b>Constructor, Destructor, Order, Object types</div>
+<div class="card s3"><b>Polymorphism</b>Overloading, Operators, Overriding, vtable, Abstract</div>
+<div class="card s4"><b>Advanced</b>Virtual destructor, Friend, Dangling pointer, Smart pointers, Diamond</div>
+</div>
+</section>
+
+<section class="slide">
+<p class="part">Basics</p>
+<h3>What is OOP?</h3>
+<ul>
+<li><b>Class</b> = blueprint (design)</li>
+<li><b>Object</b> = a real thing built from the blueprint</li>
+<li>An object holds <b>data</b> (variables) and <b>functions</b> (methods) together</li>
+</ul>
+<pre><code>class Employee { ... };                       <span class="c">// blueprint</span>
+Employee e("Alice", 31, "Amazon", 300000);   <span class="c">// object</span></code></pre>
+<div class="box">Analogy: <b>Class</b> = the house plan. <b>Object</b> = the actual house. You can build many houses from one plan.</div>
+</section>
+
+<section class="slide">
+<p class="part">Basics</p>
+<h3>The 4 Pillars of OOP</h3>
+<div class="grid">
+<div class="card s1"><b>1. Encapsulation</b>Hide data inside the class. Access it only through functions.<br><code>private emp_salary</code></div>
+<div class="card s2"><b>2. Abstraction</b>Show <i>what</i> it does, hide <i>how</i>.<br><code>getPromotion() = 0</code></div>
+<div class="card s3"><b>3. Inheritance</b>A child class reuses the parent's code.<br><code>Developer : Employee</code></div>
+<div class="card s4"><b>4. Polymorphism</b>One name, many forms.<br><code>virtual showDetails()</code></div>
+</div>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 1</p>
+<h3>Encapsulation &amp; Access Specifiers</h3>
+<pre><code>class Employee {
+private:   string emp_company_name; int emp_salary;
+protected: int emp_age;
+public:    string emp_name;
+};</code></pre>
+<div class="tw"><table>
+<tr><th>Specifier</th><th>Same class</th><th>Child class</th><th>Outside (main)</th></tr>
+<tr><td><code>private</code></td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td><code>protected</code></td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td><code>public</code></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</table></div>
+<div class="box">Getters/Setters (<code>getName()</code>, <code>setAge()</code>) are the <b>safe doors</b> to private data.</div>
+</section>
+
+<section class="slide">
+<p class="part">Object Life</p>
+<h3>Constructor</h3>
+<ul>
+<li>A special function that runs <b>automatically when the object is created</b></li>
+<li>It has the same name as the class and <b>no return type</b></li>
+</ul>
+<div class="tw"><table>
+<tr><th>Type</th><th>Example</th><th>Called when</th></tr>
+<tr><td>Default</td><td><code>Employee()</code></td><td><code>Employee e;</code></td></tr>
+<tr><td>Parameterized</td><td><code>Employee(string, int, ...)</code></td><td><code>Employee e("A", 30, ...);</code></td></tr>
+<tr><td>Copy</td><td><code>Employee(const Employee&amp;)</code></td><td><code>Employee e2 = e1;</code> or pass by value</td></tr>
+<tr><td>Move</td><td><code>Employee(Employee&amp;&amp;)</code></td><td><code>Employee e2 = move(e1);</code></td></tr>
+</table></div>
+<div class="box warn">Once you write <b>any</b> constructor, the compiler stops giving you a free default one.</div>
+</section>
+
+<section class="slide">
+<p class="part">Object Life</p>
+<h3>Initializer List (and its trap)</h3>
+<pre><code>Employee(string name, int age, string comp, int salary)
+    : emp_name(name), emp_age(age),          <span class="c">// initializer list</span>
+      emp_company_name(comp), emp_salary(salary)
+{ cout &lt;&lt; "Employee Constructor Called"; }</code></pre>
+<ul>
+<li>It is faster than assigning inside <code>{ }</code></li>
+<li>It is <b>required</b> for <code>const</code> members, references, and base class constructors</li>
+</ul>
+<div class="box warn"><b>Trap:</b> members are initialized in <b>declaration order</b>, not list order.<br>Your real order: <code>company &rarr; salary &rarr; age &rarr; name</code>. The compiler warns with <code>-Wreorder</code>.</div>
+</section>
+
+<section class="slide">
+<p class="part">Object Life</p>
+<h3>Destructor &amp; the Order Rule</h3>
+<ul>
+<li><code>~ClassName()</code> runs <b>automatically when the object dies</b></li>
+<li>It takes no arguments and has no return type. Use it to free memory, files, and locks.</li>
+</ul>
+<div class="box good"><b>Golden rule:</b> Construct <b>Parent &rarr; Child</b>. Destroy <b>Child &rarr; Parent</b> (reverse order).</div>
+<pre><code>Developer d("developer", "charlie", 31, "Amazon", 400000);
+
+Employee Constructor Called     <span class="c">&larr; parent first</span>
+Developer Constructor Called
+<span class="c">... end of scope ...</span>
+Developer Destructor Called     <span class="c">&larr; child first</span>
+Employee Destructor Called</code></pre>
+</section>
+
+<section class="slide">
+<p class="part">Object Life</p>
+<h3>How You Create It &rarr; When It Dies</h3>
+<div class="tw"><table>
+<tr><th>Creation</th><th>Memory</th><th>Destructor runs</th></tr>
+<tr><td><code>Employee e(...);</code></td><td>Stack</td><td>At the closing <code>}</code> of the scope (automatic)</td></tr>
+<tr><td><code>new Employee(...)</code></td><td>Heap</td><td><b>Only</b> on <code>delete p;</code> (otherwise it leaks)</td></tr>
+<tr><td><code>make_unique&lt;Employee&gt;(...)</code></td><td>Heap</td><td>At the closing <code>}</code> of the scope (automatic)</td></tr>
+<tr><td><code>static</code> / global</td><td>Static</td><td>When the program exits</td></tr>
+<tr><td><code>new Employee[3]</code></td><td>Heap</td><td><code>delete[] p;</code></td></tr>
+<tr><td>Pass by value <code>f(Employee e)</code></td><td>Stack copy</td><td>When <code>f</code> returns</td></tr>
+<tr><td>Temporary <code>Employee(...).work();</code></td><td>Stack</td><td>At the end of that line <code>;</code></td></tr>
+</table></div>
+</section>
+
+<section class="slide">
+<p class="part">Object Life</p>
+<h3>Hidden Surprise in Your Code</h3>
+<pre><code>void showSalary(Employee e)   <span class="c">// BY VALUE &rarr; makes a COPY</span>
+showSalary(e);</code></pre>
+<div class="steps">
+<div class="step"><span class="num">1</span>The copy constructor runs. The compiler wrote it, so it prints nothing.</div>
+<div class="step"><span class="num">2</span>The function prints the salary.</div>
+<div class="step"><span class="num">3</span>The copy dies <span class="out">Employee Destructor Called</span></div>
+</div>
+<div class="box bad">You see an <b>extra destructor message</b> with no matching constructor message.</div>
+<div class="box good"><b>Fix:</b> <code>void showSalary(const Employee&amp; e)</code>, which passes a reference so there is no copy.</div>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 3</p>
+<h3>Inheritance</h3>
+<pre><code>class Developer : public Employee {      <span class="c">// Developer IS-A Employee</span>
+public:
+    string emp_work;
+    Developer(string work, string name, int age, string comp, int sal)
+        : Employee(name, age, comp, sal)   <span class="c">// build parent part FIRST</span>
+    { emp_work = work; }
+};</code></pre>
+<p>A Developer object in memory:</p>
+<div class="memrow">
+<div class="m1">vptr</div><div class="m1">company</div><div class="m1">salary</div><div class="m1">age</div><div class="m1">name</div><div class="m2"><b>emp_work</b></div>
+</div>
+<p style="font-size:15px;color:var(--muted)">Grey = Employee part (inherited) &middot; Blue = Developer's own data</p>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 3</p>
+<h3>Inheritance Modes &amp; Types</h3>
+<div class="tw"><table>
+<tr><th>Parent member</th><th>public inherit</th><th>protected inherit</th><th>private inherit</th></tr>
+<tr><td>public</td><td>public</td><td>protected</td><td>private</td></tr>
+<tr><td>protected</td><td>protected</td><td>protected</td><td>private</td></tr>
+<tr><td>private</td><td>no access</td><td>no access</td><td>no access</td></tr>
+</table></div>
+<ul>
+<li><b>Single:</b> Developer &rarr; Employee</li>
+<li><b>Multilevel:</b> Developer &rarr; Employee &rarr; AbstractClass</li>
+<li><b>Hierarchical:</b> TechLead and Manager both &rarr; Employee</li>
+<li><b>Multiple:</b> Director &rarr; TechLead + Manager</li>
+<li><b>Hybrid / Diamond:</b> your Director setup</li>
+</ul>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 4 &middot; Compile-time</p>
+<h3>Function Overloading</h3>
+<p>Same function name with a <b>different parameter list</b>. The compiler picks the version at <b>compile time</b>.</p>
+<pre><code>int addthree(int a, int b, int c);
+int addthree(float a, float b, float c);
+
+e.addthree(1, 2, 3);          <span class="c">// &rarr; int version</span>
+e.addthree(1.5f, 2.5f, 3.5f); <span class="c">// &rarr; float version (returns 7, not 7.5!)</span>
+e.addthree(1.5, 2.5, 3.5);    <span class="c">// ERROR: ambiguous</span></code></pre>
+<div class="box warn"><code>1.5</code> is a <b>double</b>. Converting double&rarr;int and double&rarr;float are equally good, so the compiler can't choose.</div>
+<div class="box">A different <b>return type alone</b> is NOT overloading.</div>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 4 &middot; Compile-time</p>
+<h3>Operator Overloading</h3>
+<pre><code>int operator+(const Employee&amp; other) {
+    return this-&gt;emp_salary + other.emp_salary;
+}
+
+cout &lt;&lt; (e + d);     <span class="c">// means: e.operator+(d)</span>
+                     <span class="c">// 300000 + 400000 = 700000</span></code></pre>
+<ul>
+<li><code>d</code> is a Developer but fits into <code>Employee&amp;</code> because a Developer IS-A Employee</li>
+<li>It can read <code>other.emp_salary</code> (private) because the code is inside the same class</li>
+<li>Better: add <code>const</code> at the end &rarr; <code>operator+(...) const</code></li>
+</ul>
+<div class="box bad">These can't be overloaded: <code>::</code> <code>.</code> <code>.*</code> <code>?:</code> <code>sizeof</code></div>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 4 &middot; Run-time</p>
+<h3>Function Overriding</h3>
+<p>The child <b>replaces</b> a parent's <code>virtual</code> function, using the <b>same signature</b>.</p>
+<pre><code><span class="c">// Employee</span>
+virtual void showDetails() const { ... "Employee Details" }
+<span class="c">// Developer</span>
+void showDetails() const override { ... "Developer Details" }
+
+Employee* p = new Developer(...);
+p-&gt;showDetails();    <span class="c">// &rarr; "Developer Details"  (decided at RUN time)</span></code></pre>
+<div class="box good"><code>override</code> asks the compiler to check that you really match a parent function.</div>
+<div class="box warn">This only works through a <b>pointer (*)</b> or <b>reference (&amp;)</b>.</div>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 4 &middot; Run-time</p>
+<h3>Object Slicing &amp; Forcing the Base Version</h3>
+<pre><code>Developer d(...);
+Employee&amp; ref = d;    ref.showDetails();   <span class="c">// Developer  OK</span>
+Employee* ptr = &amp;d;   ptr-&gt;showDetails();  <span class="c">// Developer  OK</span>
+Employee copy = d;    copy.showDetails();  <span class="c">// Employee   SLICED</span></code></pre>
+<div class="box bad"><b>Slicing:</b> copying a child object into a parent object cuts off the child part.</div>
+<pre><code>ptr-&gt;Employee::showDetails();   <span class="c">// :: forces the parent version</span></code></pre>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 4</p>
+<h3>Overloading vs Overriding</h3>
+<div class="tw"><table>
+<tr><th></th><th>Overloading</th><th>Overriding</th></tr>
+<tr><td>Where</td><td>Same class</td><td>Parent + child</td></tr>
+<tr><td>Parameters</td><td>Must be <b>different</b></td><td>Must be the <b>same</b></td></tr>
+<tr><td><code>virtual</code> needed?</td><td>No</td><td>Yes</td></tr>
+<tr><td>Decided at</td><td>Compile time</td><td>Run time</td></tr>
+<tr><td>Polymorphism type</td><td>Static</td><td>Dynamic</td></tr>
+<tr><td>Your example</td><td><code>addthree(int)</code> / <code>addthree(float)</code></td><td><code>showDetails()</code></td></tr>
+</table></div>
+</section>
+
+<section class="slide">
+<p class="part">Under the hood</p>
+<h3>How virtual works: vtable &amp; vptr</h3>
+<ul>
+<li>Each class with a virtual function gets one <b>vtable</b>, a table of function addresses</li>
+<li>Each object gets a hidden <b>vptr</b> (8 bytes) that points to its class's vtable</li>
+</ul>
+<div class="grid">
+<div class="card s1"><b>Employee vtable</b>~Employee<br>getPromotion &rarr; Employee<br>showDetails &rarr; <b>Employee</b><br>work &rarr; Employee</div>
+<div class="card s2"><b>Developer vtable</b>~Developer<br>getPromotion &rarr; Employee<br>showDetails &rarr; <b>Developer</b><br>work &rarr; Employee</div>
+</div>
+<div class="steps">
+<div class="step"><span class="num">1</span><code>p-&gt;showDetails()</code></div>
+<div class="step"><span class="num">2</span>Follow the object's vptr &rarr; Developer vtable</div>
+<div class="step"><span class="num">3</span>Read the showDetails slot &rarr; call <code>Developer::showDetails</code></div>
+</div>
+</section>
+
+<section class="slide">
+<p class="part">Pillar 2</p>
+<h3>Pure Virtual Function &amp; Abstract Class</h3>
+<pre><code>class AbstractClass {
+public:
+    virtual void getPromotion() = 0;   <span class="c">// pure virtual: "child MUST write this"</span>
+};</code></pre>
+<ul>
+<li>A class with at least one <code>= 0</code> function is an <b>abstract class</b></li>
+<li><code>AbstractClass obj;</code> &rarr; <b>error</b>: you can't create an object of it</li>
+<li><code>AbstractClass* p = new Employee(...);</code> &rarr; <b>OK</b> (a pointer is allowed; this is upcasting)</li>
+<li>Employee overrides <code>getPromotion()</code>, so Employee is <b>concrete</b></li>
+<li>If a child doesn't override it, the child is also abstract</li>
+</ul>
+</section>
+
+<section class="slide">
+<p class="part">Important</p>
+<h3>Virtual Destructor (a bug in your code!)</h3>
+<pre><code>AbstractClass* p = new Employee(...);
+delete p;     <span class="c">// AbstractClass destructor is NOT virtual</span></code></pre>
+<div class="box bad">Deleting a child through a parent pointer when the destructor isn't virtual is <b>undefined behaviour</b>. Usually only the parent destructor runs, so the child's memory leaks.</div>
+<pre><code>class AbstractClass {
+public:
+    virtual ~AbstractClass() = default;   <span class="c">// FIX</span>
+    virtual void getPromotion() = 0;
+};</code></pre>
+<div class="box good"><b>Rule:</b> any class used as a parent &rarr; give it a <b>virtual destructor</b>.</div>
+</section>
+
+<section class="slide">
+<p class="part">Access</p>
+<h3>Friend Function &amp; Friend Class</h3>
+<pre><code>class Employee {
+    friend void showSalary(Employee e);   <span class="c">// this function can see privates</span>
+    friend class HR;                      <span class="c">// all HR methods can see privates</span>
+};
+void showSalary(Employee e) { cout &lt;&lt; e.emp_salary; }   <span class="c">// allowed</span></code></pre>
+<div class="grid">
+<div class="card s1"><b>Not inherited</b>A child of HR is NOT a friend</div>
+<div class="card s2"><b>Not mutual</b>Employee can't see HR's privates</div>
+<div class="card s3"><b>Not transitive</b>A friend of HR is not a friend of Employee</div>
+<div class="card s4"><b>Not a member</b>No <code>this</code>; call it as <code>showSalary(e)</code></div>
+</div>
+</section>
+
+<section class="slide">
+<p class="part">Memory</p>
+<h3>Dangling Pointer</h3>
+<p>A pointer that still holds an address whose memory has <b>already been freed</b>.</p>
+<pre><code>Employee* e2 = new Developer(...);
+delete e2;            <span class="c">// memory freed, but e2 still holds the old address</span>
+e2-&gt;showDetails();    <span class="c">// UNDEFINED: crash / garbage</span>
+e2 = nullptr;         <span class="c">// now it is safe to check</span>
+if (e2 != nullptr) e2-&gt;showDetails();</code></pre>
+<div class="grid">
+<div class="card s3"><b>Causes</b>Use after delete &middot; returning <code>&amp;local</code> &middot; two pointers to one object, one deletes</div>
+<div class="card s2"><b>Avoid</b>Set to <code>nullptr</code> after delete &middot; <b>use smart pointers</b> &middot; never return local addresses</div>
+</div>
+<div class="box">Also: <b>memory leak</b> = <code>new</code> without <code>delete</code>. <b>Double delete</b> = deleting twice.</div>
+</section>
+
+<section class="slide">
+<p class="part">Memory</p>
+<h3>Smart Pointers (#include &lt;memory&gt;)</h3>
+<p>They free memory <b>automatically</b>, so you never write <code>delete</code>.</p>
+<div class="grid">
+<div class="card s1"><b>unique_ptr</b>Only <b>one</b> owner. Can't be copied, only moved. <b>Use this by default.</b></div>
+<div class="card s2"><b>shared_ptr</b><b>Many</b> owners. Keeps a reference count. Freed when the last owner dies.</div>
+<div class="card s3"><b>weak_ptr</b>Watches without owning. Breaks circular references.</div>
+</div>
+<pre><code>auto e1 = make_unique&lt;Employee&gt;("Eliz", 30, "Meta", 700000);
+auto e3 = std::move(e1);       <span class="c">// ownership moved; e1 is now null</span>
+
+auto a = make_shared&lt;Employee&gt;("Bob", 40, "Meta", 500000);
+auto b = a;                    <span class="c">// a.use_count() == 2</span>
+
+weak_ptr&lt;Employee&gt; w = a;
+if (auto sp = w.lock()) sp-&gt;showDetails();</code></pre>
+</section>
+
+<section class="slide">
+<p class="part">Diamond</p>
+<h3>The Diamond Problem</h3>
+<svg viewBox="0 0 540 215" width="100%" style="max-width:700px" role="img">
+<title>Diamond inheritance with and without virtual</title>
+<text x="110" y="18" text-anchor="middle" class="tr">Without virtual: 2 copies</text>
+<line x1="55" y1="100" x2="55" y2="64"/><line x1="165" y1="100" x2="165" y2="64"/>
+<line x1="110" y1="170" x2="55" y2="134"/><line x1="110" y1="170" x2="165" y2="134"/>
+<rect class="bxr" x="5" y="30" width="100" height="34" rx="6"/><text x="55" y="52" text-anchor="middle">Employee #1</text>
+<rect class="bxr" x="115" y="30" width="100" height="34" rx="6"/><text x="165" y="52" text-anchor="middle">Employee #2</text>
+<rect class="bx" x="5" y="100" width="100" height="34" rx="6"/><text x="55" y="122" text-anchor="middle">TechLead</text>
+<rect class="bx" x="115" y="100" width="100" height="34" rx="6"/><text x="165" y="122" text-anchor="middle">Manager</text>
+<rect class="bx" x="60" y="170" width="100" height="34" rx="6"/><text x="110" y="192" text-anchor="middle">Director</text>
+<text x="405" y="18" text-anchor="middle" class="tg">With virtual: 1 shared copy</text>
+<line x1="340" y1="100" x2="405" y2="64"/><line x1="470" y1="100" x2="405" y2="64"/>
+<line x1="405" y1="170" x2="340" y2="134"/><line x1="405" y1="170" x2="470" y2="134"/>
+<rect class="bxg" x="355" y="30" width="100" height="34" rx="6"/><text x="405" y="52" text-anchor="middle">Employee</text>
+<rect class="bx" x="290" y="100" width="100" height="34" rx="6"/><text x="340" y="122" text-anchor="middle">TechLead</text>
+<rect class="bx" x="420" y="100" width="100" height="34" rx="6"/><text x="470" y="122" text-anchor="middle">Manager</text>
+<rect class="bx" x="355" y="170" width="100" height="34" rx="6"/><text x="405" y="192" text-anchor="middle">Director</text>
+</svg>
+<div class="box bad">Without virtual, <code>dir.showDetails()</code> fails with "found in multiple base-class subobjects". Which Employee did you mean?</div>
+</section>
+
+<section class="slide">
+<p class="part">Diamond</p>
+<h3>The Fix: virtual Inheritance</h3>
+<pre><code>class TechLead : <b>virtual</b> public Employee { ... };
+class Manager  : <b>virtual</b> public Employee { ... };
+
+Director(...)
+  : Employee(name, age, comp, sal),   <span class="c">// &larr; Director builds Employee itself</span>
+    TechLead(name, age, comp, sal),   <span class="c">// its Employee(...) call is IGNORED</span>
+    Manager(name, age, comp, sal)     <span class="c">// its Employee(...) call is IGNORED</span>
+{ }</code></pre>
+<div class="box good"><b>Rule:</b> the <b>most-derived class</b> (Director) constructs the virtual base.</div>
+<div class="box warn">If you remove <code>Employee(...)</code> from Director &rarr; the compiler looks for <code>Employee()</code> &rarr; none exists &rarr; error.</div>
+</section>
+
+<section class="slide">
+<p class="part">Your main()</p>
+<h3>Step-by-step: Creating dir</h3>
+<pre><code>Director dir("Boss Man", 45, "Apple", 1500000);</code></pre>
+<div class="steps">
+<div class="step"><span class="num">1</span>Memory for <code>dir</code> is reserved on the <b>stack</b></div>
+<div class="step"><span class="num">2</span>AbstractClass (implicit, silent)</div>
+<div class="step"><span class="num">3</span><b>Virtual base first:</b> Employee fills name, age, company, salary <span class="out">Employee Constructor Called</span></div>
+<div class="step"><span class="num">4</span>TechLead (its Employee call is skipped) <span class="out">TechLead Constructor Called</span></div>
+<div class="step"><span class="num">5</span>Manager (its Employee call is skipped) <span class="out">Manager Constructor Called</span></div>
+<div class="step"><span class="num">6</span>Director body <span class="out">Director Constructor Called</span></div>
+</div>
+<div class="box">TechLead runs before Manager because of <code>class Director : public TechLead, public Manager</code>.</div>
+</section>
+
+<section class="slide">
+<p class="part">Your main()</p>
+<h3>Step-by-step: showDetails &amp; Destruction</h3>
+<div class="steps">
+<div class="step"><span class="num">7</span><code>dir.showDetails()</code> is called on an object, not a pointer &rarr; Employee's version (only one copy now)</div>
+<div class="step"><span class="num">8</span><code>return 0;</code> &rarr; <code>dir</code> dies in <b>reverse</b> order: Director &rarr; Manager &rarr; TechLead are silent (no print)</div>
+<div class="step"><span class="num">9</span>~Employee <span class="out">Employee Destructor Called</span></div>
+</div>
+<p><b>Final output:</b></p>
+<pre><code>--- 4. Testing Diamond Problem Solution ---
+Employee Constructor Called
+TechLead Constructor Called
+Manager Constructor Called
+Director Constructor Called
+Employee Details: Name-Boss Man Age-45 Company-Apple
+Employee Destructor Called</code></pre>
+</section>
+
+<section class="slide">
+<p class="part">Review</p>
+<h3>Bugs to Fix in Your Program</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Problem</th><th>Fix</th></tr>
+<tr><td>1</td><td>No virtual destructor in AbstractClass</td><td><code>virtual ~AbstractClass() = default;</code></td></tr>
+<tr><td>2</td><td>Initializer order differs from declaration order</td><td>Write the list in declaration order</td></tr>
+<tr><td>3</td><td><code>showSalary(Employee e)</code> copies the object</td><td><code>const Employee&amp; e</code></td></tr>
+<tr><td>4</td><td><code>addthree(float)</code> returns int</td><td>Return <code>float</code></td></tr>
+<tr><td>5</td><td><code>addthree(1.5, 2.5, 3.5)</code> is ambiguous</td><td>Use <code>1.5f</code></td></tr>
+<tr><td>6</td><td><code>operator+</code> isn't const</td><td>Add <code>const</code> at the end</td></tr>
+<tr><td>7</td><td><code>emp_work</code> assigned in the body</td><td>Put it in the initializer list</td></tr>
+<tr><td>8</td><td>Raw <code>new</code> without <code>delete</code> (leak)</td><td>Use <code>unique_ptr</code></td></tr>
+</table></div>
+</section>
+
+<section class="slide">
+<p class="part">Revision</p>
+<h3>One-Page Revision</h3>
+<ul>
+<li><b>Class / Object</b>: blueprint / real thing</li>
+<li><b>Encapsulation</b>: private data + public functions</li>
+<li><b>Abstraction</b>: <code>= 0</code> pure virtual &rarr; abstract class, no objects</li>
+<li><b>Inheritance</b>: parent built first, destroyed last</li>
+<li><b>Compile-time polymorphism</b>: function and operator overloading</li>
+<li><b>Run-time polymorphism</b>: virtual + override + pointer/reference &rarr; vtable</li>
+<li><b>Virtual destructor</b>: always put one in a parent class</li>
+<li><b>Friend</b>: access to privates; not inherited, not mutual, not transitive</li>
+<li><b>Dangling pointer</b>: use after delete &rarr; set to nullptr / use smart pointers</li>
+<li><b>Smart pointers</b>: unique (one owner), shared (count), weak (watcher)</li>
+<li><b>Diamond</b>: <code>virtual</code> inheritance; the most-derived class builds the base</li>
+</ul>
+<div class="box good">Done! Now switch to <b>Program Flow</b> at the top to watch the code run.</div>
+</section>
+
+<div class="sticky">
+  <button type="button" class="btn" id="s-prev">&#9664; Prev</button>
+  <span class="count" id="s-count"></span>
+  <button type="button" class="btn pri" id="s-next">Next &#9654;</button>
+  <select id="s-jump" aria-label="Jump to slide"></select>
+  <div class="bar"><div id="s-bar"></div></div>
+</div>
+</div>
+
+<!-- ====================== PROGRAM FLOW ====================== -->
+<div class="view" id="flow">
+  <div class="ftabs" id="f-tabs"></div>
+  <div class="panel">
+    <p class="ptitle">Code (current line highlighted)</p>
+    <div class="code" id="f-code"></div>
+  </div>
+  <div class="ex" id="f-ex"></div>
+  <div class="two">
+    <div class="panel">
+      <p class="ptitle">Class being built / destroyed</p>
+      <div class="tree" id="f-tree"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--accent)"></span>running now</span>
+        <span><span class="dot" style="border:2px solid var(--success)"></span>alive</span>
+        <span><span class="dot" style="background:var(--surface);border:1px solid var(--border)"></span>not alive</span>
+      </div>
+    </div>
+    <div class="panel">
+      <p class="ptitle">Memory</p>
+      <div class="memp" id="f-mem"></div>
+    </div>
+  </div>
+  <div class="panel">
+    <p class="ptitle">Console output</p>
+    <div class="con" id="f-con"></div>
+  </div>
+  <div class="sticky">
+    <button type="button" class="btn" id="f-prev">&#9664; Prev</button>
+    <button type="button" class="btn pri" id="f-next">Next step &#9654;</button>
+    <button type="button" class="btn" id="f-play">&#9654; Auto play</button>
+    <button type="button" class="btn" id="f-reset">&#8634; Restart</button>
+    <span class="count" id="f-count"></span>
+    <div class="bar"><div id="f-bar"></div></div>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var view="slides";
+
+/* ---------- top bar ---------- */
+var zoom=1;
+function setZoom(z){zoom=Math.max(0.6,Math.min(2,z));$("app").style.zoom=zoom;}
+$("zoom-in").addEventListener("click",function(){setZoom(zoom+0.1);});
+$("zoom-out").addEventListener("click",function(){setZoom(zoom-0.1);});
+$("theme").addEventListener("click",function(){var d=document.body.classList.toggle("dark");$("theme").textContent=d?"Light mode":"Dark mode";});
+$("full").addEventListener("click",function(){
+  if(document.fullscreenElement){document.exitFullscreen();}
+  else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}
+});
+function setView(v){
+  view=v;
+  $("slides").classList.toggle("on",v==="slides");$("flow").classList.toggle("on",v==="flow");
+  $("v-slides").classList.toggle("sel",v==="slides");$("v-flow").classList.toggle("sel",v==="flow");
+  window.scrollTo(0,0);
+}
+$("v-slides").addEventListener("click",function(){setView("slides");});
+$("v-flow").addEventListener("click",function(){setView("flow");});
+
+/* ---------- slides ---------- */
+var slides=Array.prototype.slice.call(document.querySelectorAll(".slide")),si=0;
+slides.forEach(function(s,k){var o=document.createElement("option");o.value=k;o.textContent=(k+1)+". "+s.querySelector("h3").textContent;$("s-jump").appendChild(o);});
+function showSlide(n){
+  si=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach(function(s,k){s.classList.toggle("active",k===si);});
+  $("s-count").textContent=(si+1)+" / "+slides.length;
+  $("s-prev").disabled=si===0;$("s-next").disabled=si===slides.length-1;
+  $("s-jump").value=si;$("s-bar").style.width=((si+1)/slides.length*100)+"%";
+  window.scrollTo(0,0);
+}
+$("s-prev").addEventListener("click",function(){showSlide(si-1);});
+$("s-next").addEventListener("click",function(){showSlide(si+1);});
+$("s-jump").addEventListener("change",function(){showSlide(parseInt($("s-jump").value,10));});
+
+/* ---------- program flow ---------- */
+var A="AbstractClass",E="Employee",T="TechLead",M="Manager",D="Director",V="Developer";
+var S=[
+{name:"1. Diamond (your main)",rows:[[A],[E],[T,M],[D]],
+code:['int main() {','    cout << "--- 4. Testing Diamond Problem Solution ---" << endl;','    Director dir("Boss Man", 45, "Apple", 1500000);','    dir.showDetails();','    return 0;','}'],
+steps:[
+{l:0,on:[],b:[],mem:"STACK: main() frame created\nHEAP : empty",ex:"The program starts. The OS calls <b>main()</b> and gives it a stack frame."},
+{l:1,on:[],b:[],ex:"<b>cout</b> prints the heading line.",out:["--- 4. Testing Diamond Problem Solution ---"]},
+{l:2,on:[D],b:[],mem:"STACK: dir [ memory reserved, not built yet ]",ex:"<b>The Director constructor is called.</b> Before its body runs, all parent parts must be built. Because of <code>virtual</code>, the shared Employee is built <b>first</b>."},
+{l:2,on:[A],b:[],ex:"Build step 1: the <b>AbstractClass</b> part (the top grandparent). It has no constructor written, so nothing prints."},
+{l:2,on:[E],b:[A],mem:"STACK: dir { name=\"Boss Man\", age=45,\n             company=\"Apple\", salary=1500000 }",ex:"Build step 2: <b>Employee</b> (the virtual base) is built by <b>Director directly</b>. The initializer list fills the 4 members, then the body prints.",out:["Employee Constructor Called"]},
+{l:2,on:[T],b:[A,E],ex:"Build step 3: <b>TechLead</b> constructor. Its own <code>: Employee(...)</code> call is <b>skipped</b> because Employee already exists (only one shared copy).",out:["TechLead Constructor Called"]},
+{l:2,on:[M],b:[A,E,T],ex:"Build step 4: <b>Manager</b> constructor. Its <code>: Employee(...)</code> call is also skipped. TechLead came first because of <code>class Director : public TechLead, public Manager</code>.",out:["Manager Constructor Called"]},
+{l:2,on:[D],b:[A,E,T,M],ex:"Build step 5: finally <b>Director's own body</b> runs. <b>dir is now fully built.</b>",out:["Director Constructor Called"]},
+{l:3,on:[E],b:[A,E,T,M,D],ex:"<b>dir.showDetails()</b>: the compiler searches Director &rarr; TechLead/Manager &rarr; <b>Employee</b> and finds it there. There is only <b>one</b> Employee, so there's no ambiguity.",out:["Employee Details: Name-Boss Man Age-45 Company-Apple"]},
+{l:4,on:[D],b:[A,E,T,M],mem:"STACK: dir [ being destroyed ]",ex:"<b>return 0</b> &rarr; dir goes out of scope &rarr; destruction in <b>REVERSE</b> order. <b>~Director</b> runs first. You didn't write one, so it's silent."},
+{l:4,on:[M],b:[A,E,T],ex:"<b>~Manager</b> (silent)."},
+{l:4,on:[T],b:[A,E],ex:"<b>~TechLead</b> (silent)."},
+{l:4,on:[E],b:[A],ex:"<b>~Employee</b>: you wrote this destructor, so it prints.",out:["Employee Destructor Called"]},
+{l:5,on:[],b:[],mem:"STACK: empty (main frame removed)\nHEAP : empty",ex:"<b>~AbstractClass</b> (silent). Memory is released. <b>The program ends.</b>"}
+]},
+{name:"2. Base pointer → Developer",rows:[[A],[E],[V]],
+code:['Employee* devPtr = new Developer("developer", "Daniel", 28, "Meta", 400000);','devPtr->showDetails();','delete devPtr;','devPtr = nullptr;'],
+steps:[
+{l:0,on:[V],b:[],mem:"STACK: devPtr = ?\nHEAP : [ Developer: memory reserved ]",ex:"<b>new</b> reserves memory on the <b>HEAP</b> for a whole Developer, then calls the Developer constructor. Parents are built first."},
+{l:0,on:[E],b:[A],ex:"AbstractClass part (silent), then the <b>Employee</b> constructor runs.",out:["Employee Constructor Called"]},
+{l:0,on:[V],b:[A,E],mem:"STACK: devPtr ---> HEAP\nHEAP : Developer { vptr -> Developer vtable,\n        name=Daniel, age=28, work=developer }",ex:"The <b>Developer</b> body runs. The hidden <b>vptr</b> now points to the <b>Developer vtable</b>. The address goes into <code>Employee* devPtr</code>. This is <b>upcasting</b>.",out:["Developer Constructor Called"]},
+{l:1,on:[V],b:[A,E,V],ex:"<code>showDetails</code> is <b>virtual</b>: follow vptr &rarr; Developer vtable &rarr; <b>Developer::showDetails</b>. The pointer type is Employee*, but the <b>real object decides</b>. That is <b>run-time polymorphism</b>.",out:["Developer Details developer: Name-Daniel"]},
+{l:2,on:[V],b:[A,E],ex:"<b>delete</b>: ~Employee is <b>virtual</b>, so the vtable finds <b>~Developer first</b>. Without a virtual destructor, only ~Employee would run (a bug).",out:["Developer Destructor Called"]},
+{l:2,on:[E],b:[],mem:"STACK: devPtr ---> X freed memory  (DANGLING!)\nHEAP : freed",ex:"Then <b>~Employee</b> runs and the heap memory is freed. devPtr <b>still holds the old address</b>, so it is now a <b>dangling pointer</b>.",out:["Employee Destructor Called"]},
+{l:3,on:[],b:[],mem:"STACK: devPtr = nullptr  (safe)\nHEAP : empty",ex:"<b>devPtr = nullptr</b>: now <code>if (devPtr != nullptr)</code> is a safe check. There is no dangling pointer."}
+]},
+{name:"3. Operator + & Friend",rows:[[A],[E],[V]],
+code:['Employee e("Alice", 31, "Amazon", 300000);','Developer d("developer", "charlie", 31, "Amazon", 400000);','cout << "Total Salary Combined: " << (e + d) << endl;','showSalary(e);      // friend, takes Employee BY VALUE','}   // end of main'],
+steps:[
+{l:0,on:[E],b:[A],mem:"STACK: e { Alice, 31, Amazon, 300000 }",ex:"<b>e</b> is created on the <b>stack</b>, and the Employee constructor runs.",out:["Employee Constructor Called"]},
+{l:1,on:[E],b:[A],mem:"STACK: e { Alice ... }\nSTACK: d [ building... ]",ex:"<b>d</b> is a Developer. The <b>parent part is built first</b>, so the Employee constructor runs.",out:["Employee Constructor Called"]},
+{l:1,on:[V],b:[A,E],mem:"STACK: e { Alice,   salary=300000 }\nSTACK: d { charlie, salary=400000, work=developer }",ex:"Then the <b>Developer</b> constructor body runs.",out:["Developer Constructor Called"]},
+{l:2,on:[E],b:[A,E,V],ex:"<code>e + d</code> becomes <b>e.operator+(d)</b>. d is passed as <code>const Employee&amp;</code> (a reference, so no copy). It returns 300000 + 400000. This is <b>compile-time polymorphism</b>.",out:["Total Salary Combined: 700000"]},
+{l:3,on:[E],b:[A,E,V],mem:"STACK: e, d\nSTACK: showSalary() frame: COPY of e",ex:"<b>showSalary(e)</b>: by value, so a <b>copy of e</b> is made (the copy constructor is silent). As a <b>friend</b>, it can read the private <code>emp_salary</code>.",out:["Salary: 300000"]},
+{l:3,on:[E],b:[A,E,V],mem:"STACK: e, d",ex:"The function returns, so the <b>copy dies</b>. That is the surprise extra destructor line. Fix: <code>const Employee&amp; e</code>.",out:["Employee Destructor Called"]},
+{l:4,on:[V],b:[A,E],mem:"STACK: e\nSTACK: d [ destroyed ]",ex:"End of scope: stack objects die in <b>reverse order</b> (last created = first destroyed). <b>d dies first</b>: ~Developer, then ~Employee.",out:["Developer Destructor Called","Employee Destructor Called"]},
+{l:4,on:[E],b:[],mem:"STACK: empty",ex:"Then <b>e</b> dies.",out:["Employee Destructor Called"]}
+]},
+{name:"4. Smart pointer",rows:[[A],[E]],
+code:['{','    unique_ptr<Employee> e1 = make_unique<Employee>("Elizebath", 30, "Meta", 700000);','    e1->showDetails();','    unique_ptr<Employee> e3 = std::move(e1);','}   // scope ends - NO delete written!'],
+steps:[
+{l:0,on:[],b:[],mem:"STACK: (new scope)\nHEAP : empty",ex:"A new scope <b>{</b> begins."},
+{l:1,on:[E],b:[A],mem:"STACK: e1 ---> HEAP\nHEAP : Employee { Elizebath, 30, Meta, 700000 }",ex:"<b>make_unique</b> creates the Employee on the <b>heap</b>. <b>e1</b> (a small object on the stack) <b>owns</b> it.",out:["Employee Constructor Called"]},
+{l:2,on:[E],b:[A,E],ex:"<code>e1-&gt;</code> works just like a raw pointer.",out:["Employee Details: Name-Elizebath Age-30 Company-Meta"]},
+{l:3,on:[],b:[A,E],mem:"STACK: e1 = nullptr\nSTACK: e3 ---> HEAP\nHEAP : Employee { Elizebath ... }",ex:"<b>std::move</b> transfers ownership. e1 becomes <b>nullptr</b> and e3 is the <b>single owner</b>. Writing <code>e3 = e1</code> (a copy) would be a <b>compile error</b>."},
+{l:4,on:[E],b:[],mem:"STACK: empty\nHEAP : freed  (no leak, no dangling)",ex:"The scope ends: e3's destructor <b>automatically deletes</b> the heap object. e1 is null, so it does nothing. <b>No leak and no dangling pointer, and you never wrote delete.</b>",out:["Employee Destructor Called"]}
+]}
+];
+var fs=0,fi=0,timer=null;
+S.forEach(function(s,k){
+  var b=document.createElement("button");b.type="button";b.className="btn";b.textContent=s.name;
+  b.addEventListener("click",function(){stop();fs=k;fi=0;render();});
+  $("f-tabs").appendChild(b);
+});
+function memAt(st,n){for(var k=n;k>=0;k--){if(st[k].mem)return st[k].mem;}return "";}
+function render(){
+  var s=S[fs],st=s.steps[fi];
+  Array.prototype.forEach.call($("f-tabs").children,function(b,k){b.classList.toggle("sel",k===fs);});
+  var code=$("f-code");code.innerHTML="";
+  s.code.forEach(function(t,k){
+    var d=document.createElement("div");d.className="ln"+(k===st.l?" cur":"");
+    var n=document.createElement("span");n.textContent=(k===st.l?"▶":(k+1));
+    d.appendChild(n);d.appendChild(document.createTextNode(t));code.appendChild(d);
+  });
+  var tree=$("f-tree");tree.innerHTML="";
+  s.rows.forEach(function(r,ri){
+    if(ri>0){var u=document.createElement("div");u.className="up";u.textContent="▲ inherits";tree.appendChild(u);}
+    var row=document.createElement("div");row.className="row";
+    r.forEach(function(nm){
+      var n=document.createElement("div");
+      n.className="node"+(st.on.indexOf(nm)>=0?" on":(st.b.indexOf(nm)>=0?" built":""));
+      n.textContent=nm;row.appendChild(n);
+    });
+    tree.appendChild(row);
+  });
+  $("f-mem").textContent=memAt(s.steps,fi);
+  $("f-ex").innerHTML="<b>Step "+(fi+1)+":</b> "+st.ex;
+  var con=$("f-con");con.innerHTML="";var any=false;
+  for(var k=0;k<=fi;k++){(s.steps[k].out||[]).forEach(function(o){any=true;var d=document.createElement("div");d.textContent=o;if(k===fi)d.className="new";con.appendChild(d);});}
+  if(!any){var e=document.createElement("div");e.className="empty";e.textContent="(nothing printed yet)";con.appendChild(e);}
+  $("f-count").textContent="Step "+(fi+1)+" / "+s.steps.length;
+  $("f-prev").disabled=fi===0;$("f-next").disabled=fi===s.steps.length-1;
+  $("f-bar").style.width=((fi+1)/s.steps.length*100)+"%";
+}
+function go(n){var L=S[fs].steps.length;fi=Math.max(0,Math.min(L-1,n));render();if(fi===L-1)stop();}
+function stop(){if(timer){clearInterval(timer);timer=null;}$("f-play").innerHTML="&#9654; Auto play";}
+$("f-prev").addEventListener("click",function(){stop();go(fi-1);});
+$("f-next").addEventListener("click",function(){stop();go(fi+1);});
+$("f-reset").addEventListener("click",function(){stop();go(0);});
+$("f-play").addEventListener("click",function(){
+  if(timer){stop();return;}
+  if(fi===S[fs].steps.length-1)go(0);
+  $("f-play").innerHTML="&#10074;&#10074; Pause";
+  timer=setInterval(function(){go(fi+1);},2500);
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.target.tagName==="SELECT")return;
+  var d=e.key==="ArrowRight"?1:(e.key==="ArrowLeft"?-1:0);
+  if(!d)return;
+  e.preventDefault();
+  if(view==="slides")showSlide(si+d);else{stop();go(fi+d);}
+});
+
+showSlide(0);render();
+})();
+</script>
+</body>
+</html>

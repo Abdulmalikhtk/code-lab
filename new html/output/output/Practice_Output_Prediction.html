@@ -1,0 +1,1158 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>C++ Output Prediction Drills (auto-checked)</title><style>
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.3pt; line-height: 1.5; color: #1f2328; }
+h1.part { break-before: page; background: linear-gradient(90deg,#0b3d91,#1565c0); color: #fff;
+          padding: 14px 18px; border-radius: 8px; font-size: 21pt; margin: 0 0 14px 0; }
+h2 { color: #0b3d91; border-bottom: 2px solid #c9d7f2; padding-bottom: 3px; margin-top: 22px; font-size: 14.5pt; break-after: avoid; }
+h3 { color: #1565c0; font-size: 12pt; margin-top: 16px; break-after: avoid; }
+h4 { color: #333; font-size: 11pt; break-after: avoid; }
+p { margin: 6px 0; }
+code { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 9pt; background: #eef1f5; padding: 1px 4px; border-radius: 3px; }
+pre.code { position: relative; background: #f7f9fc; border: 1px solid #dde3ec; border-left: 4px solid #1565c0;
+           border-radius: 5px; padding: 9px 11px; white-space: pre-wrap; word-wrap: break-word; margin: 8px 0; }
+pre.code code { background: none; padding: 0; font-size: 8.6pt; line-height: 1.42; }
+pre.code .lang { position: absolute; top: 2px; right: 7px; font-size: 7pt; color: #8892a0; font-family: 'Segoe UI'; text-transform: uppercase; }
+.kw { color: #0033b3; font-weight: 600; } .ty { color: #6f42c1; } .str { color: #067d17; }
+.comment { color: #8c8c8c; font-style: italic; } .pre { color: #9e5b00; } .num { color: #1750eb; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9.2pt; break-inside: avoid; }
+th { background: #0b3d91; color: #fff; text-align: left; padding: 5px 7px; }
+td { border: 1px solid #d5dbe5; padding: 4px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #f4f7fb; }
+.tip { background: #fff8e1; border-left: 4px solid #f9a825; padding: 7px 11px; margin: 8px 0; border-radius: 4px; break-inside: avoid; }
+ul, ol { margin: 5px 0 5px 4px; padding-left: 20px; } li { margin: 2px 0; }
+hr { border: none; border-top: 1px dashed #c3cad6; margin: 14px 0; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; align-items: center;
+         text-align: center; background: linear-gradient(160deg,#0b3d91 0%,#1565c0 60%,#42a5f5 100%); color: #fff; border-radius: 12px; }
+.cover h1 { font-size: 40pt; margin: 0; } .cover .sub { font-size: 15pt; margin-top: 10px; opacity: .95; }
+.cover .topics { margin-top: 34px; font-size: 10.5pt; max-width: 150mm; line-height: 1.9; opacity: .92; }
+.toc { break-before: page; } .toc h1 { color: #0b3d91; }
+.toc a { color: #1f2328; text-decoration: none; } .toc .l1 { font-weight: 700; margin-top: 7px; font-size: 11pt; }
+.toc .l2 { margin-left: 18px; font-size: 9.4pt; color: #444; }
+.quiz { border: 1px solid #c9d7f2; border-left: 4px solid #7a3fd1; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+.quiz-label { font-size: 7.5pt; font-weight: 700; color: #7a3fd1; text-transform: uppercase; letter-spacing: .06em; }
+.quiz-opts { list-style: none; padding-left: 0; margin: 6px 0; }
+.quiz-btn { all: unset; display: block; }
+.quiz-letter { display: inline-block; min-width: 16px; font-weight: 700; color: #555; }
+.quiz-opt.is-answer { font-weight: 700; color: #1d7a43; }
+.quiz-opt.is-answer .quiz-btn::after { content: "  ✓"; }
+.quiz-why { background: #f4f7fb; border-radius: 4px; padding: 6px 9px; font-size: 9.4pt; }
+h3 { break-after: avoid; }
+.fcard { border: 1px dashed #b7c4dc; border-radius: 6px; padding: 6px 10px; margin: 8px 0; break-inside: avoid; }
+.fcard-label, .ex-label { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #0e7490; }
+.fcard-flip, .flow-controls, .ex-app, .dg-controls { display: none !important; }
+.fcard-back { border-top: 1px solid #e2e8f0; margin-top: 4px; padding-top: 4px; color: #333; }
+.diagram { border: 1px solid #d5dbe5; border-radius: 6px; padding: 8px 10px; margin: 10px 0; break-inside: avoid; }
+.diagram figcaption { font-weight: 700; color: #0b3d91; margin-bottom: 6px; }
+.dg-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.dg-box { border: 1.5px solid #1565c0; background: #eef4fd; border-radius: 6px; padding: 4px 10px; font-size: 8.8pt; text-align: center; }
+.dg-arrow { text-align: center; color: #1565c0; font-size: 9pt; line-height: 1.2; }
+.dg-steps { font-size: 9.2pt; margin-top: 6px; }
+.flow { border: 1px solid #d5dbe5; border-radius: 6px; padding: 8px 10px; margin: 10px 0; }
+.flow-title { font-weight: 700; color: #0b3d91; margin-bottom: 4px; }
+.flow-code .fl { display: block; }
+.fl-no { color: #9aa4b2; }
+.flow-steps > li { break-inside: avoid; margin: 6px 0; }
+.fs-head { font-weight: 700; } .fs-line { color: #666; font-weight: 400; font-size: 8.5pt; }
+.fs-mem, .fs-out { background: #f7f9fc; border: 1px solid #dde3ec; border-radius: 4px; padding: 4px 7px; font-size: 8pt; white-space: pre-wrap; }
+.fs-out-label, .ex-sub { font-size: 8pt; font-weight: 700; color: #555; margin-top: 4px; }
+.exercise { border: 1px solid #b6e0e8; border-left: 4px solid #0e7490; border-radius: 6px; padding: 8px 12px; margin: 12px 0; }
+.ex-title { font-weight: 700; font-size: 11pt; margin: 2px 0 4px; }
+.ex-tests { font-size: 8.6pt; }
+</style></head><body><div class="cover"><h1>C++ Output Prediction Drills (auto-checked)</h1><div class="sub">From Zero to Advanced</div><div class="topics">Ctor/Dtor Order · Copies &amp; Moves · Virtual · Static Init · Lambdas · Templates · Exceptions · Smart Pointers</div></div><div class="toc"><h1>Table of Contents</h1><div class="l1"><a href="#part-1-constructor-destructor-order">Part 1 — Constructor &amp; Destructor Order</a></div><div class="l2"><a href="#1-1-members-follow-declaration-order-not-the-init-list">1.1 Members follow declaration order, not the init list</a></div><div class="l2"><a href="#1-2-base-members-and-derived-class">1.2 Base, members and derived class</a></div><div class="l2"><a href="#1-3-temporaries-and-lifetime-extension">1.3 Temporaries and lifetime extension</a></div><div class="l2"><a href="#1-4-arrays-of-objects">1.4 Arrays of objects</a></div><div class="l1"><a href="#part-2-copies-moves-copy-elision">Part 2 — Copies, Moves &amp; Copy Elision</a></div><div class="l2"><a href="#2-1-copy-constructor-or-copy-assignment">2.1 Copy constructor or copy assignment?</a></div><div class="l2"><a href="#2-2-push-back-emplace-back-and-moves">2.2 push_back, emplace_back and moves</a></div><div class="l2"><a href="#2-3-guaranteed-elision-vs-returning-a-parameter">2.3 Guaranteed elision vs returning a parameter</a></div><div class="l2"><a href="#2-4-what-is-left-after-a-move">2.4 What is left after a move</a></div><div class="l1"><a href="#part-3-inheritance-virtual-dispatch">Part 3 — Inheritance &amp; Virtual Dispatch</a></div><div class="l2"><a href="#3-1-virtual-vs-non-virtual-through-a-base-reference">3.1 Virtual vs non-virtual through a base reference</a></div><div class="l2"><a href="#3-2-default-arguments-of-virtual-functions">3.2 Default arguments of virtual functions</a></div><div class="l2"><a href="#3-3-object-slicing">3.3 Object slicing</a></div><div class="l2"><a href="#3-4-name-hiding-and-using-declarations">3.4 Name hiding and using-declarations</a></div><div class="l1"><a href="#part-4-virtual-calls-in-constructors-destructors">Part 4 — Virtual Calls in Constructors &amp; Destructors</a></div><div class="l2"><a href="#4-1-virtual-calls-during-construction-and-destruction">4.1 Virtual calls during construction and destruction</a></div><div class="l2"><a href="#4-2-deleting-through-a-base-pointer">4.2 Deleting through a base pointer</a></div><div class="l1"><a href="#part-5-static-global-initialization">Part 5 — Static &amp; Global Initialization</a></div><div class="l2"><a href="#5-1-globals-live-outside-main">5.1 Globals live outside main</a></div><div class="l2"><a href="#5-2-function-local-statics-meyers-singleton">5.2 Function-local statics (Meyers singleton)</a></div><div class="l2"><a href="#5-3-static-member-counters">5.3 Static member counters</a></div><div class="l1"><a href="#part-6-operator-overloading">Part 6 — Operator Overloading</a></div><div class="l2"><a href="#6-1-prefix-vs-postfix-increment">6.1 Prefix vs postfix increment</a></div><div class="l2"><a href="#6-2-arithmetic-operators-and-precedence">6.2 Arithmetic operators and precedence</a></div><div class="l2"><a href="#6-3-defaulted-and-sorting">6.3 Defaulted &lt;=&gt; and sorting</a></div><div class="l1"><a href="#part-7-references-pointers">Part 7 — References &amp; Pointers</a></div><div class="l2"><a href="#7-1-a-reference-cannot-be-re-seated">7.1 A reference cannot be re-seated</a></div><div class="l2"><a href="#7-2-changing-a-caller-s-pointer">7.2 Changing a caller's pointer</a></div><div class="l2"><a href="#7-3-pointer-arithmetic-on-an-array">7.3 Pointer arithmetic on an array</a></div><div class="l1"><a href="#part-8-integer-arithmetic-conversions">Part 8 — Integer Arithmetic &amp; Conversions</a></div><div class="l2"><a href="#8-1-integer-division-and-modulo">8.1 Integer division and modulo</a></div><div class="l2"><a href="#8-2-unsigned-wrap-around-and-mixed-comparisons">8.2 Unsigned wrap-around and mixed comparisons</a></div><div class="l2"><a href="#8-3-integer-promotion-and-narrowing">8.3 Integer promotion and narrowing</a></div><div class="l1"><a href="#part-9-lambdas-captures">Part 9 — Lambdas &amp; Captures</a></div><div class="l2"><a href="#9-1-capture-by-value-happens-at-creation">9.1 Capture by value happens at creation</a></div><div class="l2"><a href="#9-2-mutable-lambdas-keep-their-own-copy">9.2 mutable lambdas keep their own copy</a></div><div class="l2"><a href="#9-3-init-captures-and-std-function">9.3 Init-captures and std::function</a></div><div class="l1"><a href="#part-10-templates-overload-resolution">Part 10 — Templates &amp; Overload Resolution</a></div><div class="l2"><a href="#10-1-picking-the-best-overload">10.1 Picking the best overload</a></div><div class="l2"><a href="#10-2-template-specialization-or-plain-function">10.2 Template, specialization or plain function</a></div><div class="l2"><a href="#10-3-variadic-templates-and-fold-expressions">10.3 Variadic templates and fold expressions</a></div><div class="l1"><a href="#part-11-exceptions-stack-unwinding">Part 11 — Exceptions &amp; Stack Unwinding</a></div><div class="l2"><a href="#11-1-destructors-during-stack-unwinding">11.1 Destructors during stack unwinding</a></div><div class="l2"><a href="#11-2-catch-by-value-slices-rethrow-keeps-the-type">11.2 Catch by value slices, rethrow keeps the type</a></div><div class="l2"><a href="#11-3-an-exception-from-a-constructor">11.3 An exception from a constructor</a></div><div class="l1"><a href="#part-12-smart-pointers-use-count">Part 12 — Smart Pointers &amp; use_count</a></div><div class="l2"><a href="#12-1-shared-ptr-reference-counting">12.1 shared_ptr reference counting</a></div><div class="l2"><a href="#12-2-weak-ptr-observes-without-owning">12.2 weak_ptr observes without owning</a></div><div class="l2"><a href="#12-3-unique-ptr-move-reset-and-release">12.3 unique_ptr: move, reset and release</a></div><div class="l1"><a href="#part-13-containers-iterators">Part 13 — Containers &amp; Iterators</a></div><div class="l2"><a href="#13-1-std-map-ordering-and-operator">13.1 std::map ordering and operator[]</a></div><div class="l2"><a href="#13-2-remove-does-not-erase">13.2 remove does not erase</a></div><div class="l2"><a href="#13-3-std-set-lower-bound-and-sorted-strings">13.3 std::set, lower_bound and sorted strings</a></div></div><h1 id="part-1-constructor-destructor-order" class="part">Part 1 — Constructor &amp; Destructor Order</h1>
+<p>Who is built first, who is destroyed first? These rules never change, so interviewers love them.</p>
+<div class="tip"><strong>Tip:</strong> Write your prediction in the box, then press <strong>Check</strong>. Every program here is well-defined C++20, so the output is the same on every run. The <strong>Run</strong> button in the Practice editor lets you experiment with variations.</div>
+<h2 id="1-1-members-follow-declaration-order-not-the-init-list">1.1 Members follow declaration order, not the init list</h2>
+<p>The member initializer list below is written in the <em>opposite</em> order of the member declarations.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-ctor-member-order&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Members follow declaration order, not the init list&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Log {\n    const char* name;\n    explicit Log(const char* n) : name(n) { std::cout &lt;&lt; \&quot;ctor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n    ~Log() { std::cout &lt;&lt; \&quot;dtor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nstruct Widget {\n    Log a;\n    Log b;\n    Widget() : b(\&quot;b\&quot;), a(\&quot;a\&quot;) { cout &lt;&lt; \&quot;Widget body\\n\&quot;; }\n    ~Widget() { cout &lt;&lt; \&quot;~Widget body\\n\&quot;; }\n};\n\nint main() {\n    Widget w;\n    cout &lt;&lt; \&quot;end of main\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;ctor a\nctor b\nWidget body\nend of main\n~Widget body\ndtor b\ndtor a&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Members follow declaration order, not the init list</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Log {
+    <span class="kw">const</span> <span class="kw">char</span>* name;
+    <span class="kw">explicit</span> Log(<span class="kw">const</span> <span class="kw">char</span>* n) : name(n) { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;ctor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Log() { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;dtor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="kw">struct</span> Widget {
+    Log a;
+    Log b;
+    Widget() : b(<span class="str">&quot;b&quot;</span>), a(<span class="str">&quot;a&quot;</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Widget body\n&quot;</span>; }
+    ~Widget() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;~Widget body\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Widget w;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;end of main\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>ctor a
+ctor b
+Widget body
+end of main
+~Widget body
+dtor b
+dtor a</code></pre><p>Members are always initialized in the order they are <strong>declared</strong> in the class (<code>a</code> then <code>b</code>), whatever order the initializer list uses (GCC warns with <code>-Wreorder</code>). The constructor body runs after all members exist. Destruction is the exact reverse: the destructor body first, then members in reverse declaration order (<code>b</code>, then <code>a</code>).</p></div></div>
+<h2 id="1-2-base-members-and-derived-class">1.2 Base, members and derived class</h2>
+<p>A derived class whose base and itself both have a member object.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-ctor-base-derived&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Base, members and derived class&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Log {\n    const char* name;\n    explicit Log(const char* n) : name(n) { std::cout &lt;&lt; \&quot;ctor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n    ~Log() { std::cout &lt;&lt; \&quot;dtor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nstruct Base {\n    Log m{\&quot;Base::m\&quot;};\n    Base() { cout &lt;&lt; \&quot;Base()\\n\&quot;; }\n    ~Base() { cout &lt;&lt; \&quot;~Base()\\n\&quot;; }\n};\n\nstruct Derived : Base {\n    Log m{\&quot;Derived::m\&quot;};\n    Derived() { cout &lt;&lt; \&quot;Derived()\\n\&quot;; }\n    ~Derived() { cout &lt;&lt; \&quot;~Derived()\\n\&quot;; }\n};\n\nint main() {\n    Derived d;\n    cout &lt;&lt; \&quot;---\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;ctor Base::m\nBase()\nctor Derived::m\nDerived()\n---\n~Derived()\ndtor Derived::m\n~Base()\ndtor Base::m&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Base, members and derived class</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Log {
+    <span class="kw">const</span> <span class="kw">char</span>* name;
+    <span class="kw">explicit</span> Log(<span class="kw">const</span> <span class="kw">char</span>* n) : name(n) { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;ctor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Log() { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;dtor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="kw">struct</span> Base {
+    Log m{<span class="str">&quot;Base::m&quot;</span>};
+    Base() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Base()\n&quot;</span>; }
+    ~Base() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;~Base()\n&quot;</span>; }
+};
+
+<span class="kw">struct</span> Derived : Base {
+    Log m{<span class="str">&quot;Derived::m&quot;</span>};
+    Derived() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Derived()\n&quot;</span>; }
+    ~Derived() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;~Derived()\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Derived d;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;---\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>ctor Base::m
+Base()
+ctor Derived::m
+Derived()
+---
+~Derived()
+dtor Derived::m
+~Base()
+dtor Base::m</code></pre><p>Construction goes <strong>outside in</strong>: first the whole base sub-object (its members, then its body), then the derived members, then the derived body. Destruction is the mirror image: derived body, derived members, base body, base members.</p></div></div>
+<h2 id="1-3-temporaries-and-lifetime-extension">1.3 Temporaries and lifetime extension</h2>
+<p><code>make()</code> returns a <code>Log</code> by value. One result is ignored, the other is bound to a <code>const&amp;</code>.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-ctor-temporaries&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Temporaries and lifetime extension&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Log {\n    const char* name;\n    explicit Log(const char* n) : name(n) { std::cout &lt;&lt; \&quot;ctor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n    ~Log() { std::cout &lt;&lt; \&quot;dtor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nLog make(const char* n) { return Log(n); }\n\nint main() {\n    cout &lt;&lt; \&quot;1\\n\&quot;;\n    make(\&quot;temp\&quot;);\n    cout &lt;&lt; \&quot;2\\n\&quot;;\n    const Log&amp; r = make(\&quot;kept\&quot;);\n    cout &lt;&lt; \&quot;3\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;1\nctor temp\ndtor temp\n2\nctor kept\n3\ndtor kept&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Temporaries and lifetime extension</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Log {
+    <span class="kw">const</span> <span class="kw">char</span>* name;
+    <span class="kw">explicit</span> Log(<span class="kw">const</span> <span class="kw">char</span>* n) : name(n) { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;ctor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Log() { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;dtor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+Log make(<span class="kw">const</span> <span class="kw">char</span>* n) { <span class="kw">return</span> Log(n); }
+
+<span class="kw">int</span> main() {
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;1\n&quot;</span>;
+    make(<span class="str">&quot;temp&quot;</span>);
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;2\n&quot;</span>;
+    <span class="kw">const</span> Log&amp; r = make(<span class="str">&quot;kept&quot;</span>);
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;3\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>1
+ctor temp
+dtor temp
+2
+ctor kept
+3
+dtor kept</code></pre><p><code>return Log(n);</code> returns a prvalue, so C++17 builds it directly in the caller (no copy). The ignored result is a temporary that dies at the end of the full expression (the <code>;</code>), so <code>dtor temp</code> prints before <code>2</code>. Binding a temporary to a <code>const Log&amp;</code> <strong>extends its lifetime</strong> to the lifetime of the reference, so <code>kept</code> lives until the end of <code>main</code>.</p></div></div>
+<h2 id="1-4-arrays-of-objects">1.4 Arrays of objects</h2>
+<p>Each object takes the next id from a static counter.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-ctor-array&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Arrays of objects&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Id {\n    static int next;\n    int id;\n    Id() : id(next++) { cout &lt;&lt; \&quot;ctor \&quot; &lt;&lt; id &lt;&lt; &#x27;\\n&#x27;; }\n    ~Id() { cout &lt;&lt; \&quot;dtor \&quot; &lt;&lt; id &lt;&lt; &#x27;\\n&#x27;; }\n};\nint Id::next = 1;\n\nint main() {\n    Id arr[3];\n    cout &lt;&lt; \&quot;array ready\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;ctor 1\nctor 2\nctor 3\narray ready\ndtor 3\ndtor 2\ndtor 1&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Arrays of objects</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Id {
+    <span class="kw">static</span> <span class="kw">int</span> next;
+    <span class="kw">int</span> id;
+    Id() : id(next++) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;ctor &quot;</span> &lt;&lt; id &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Id() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;dtor &quot;</span> &lt;&lt; id &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+<span class="kw">int</span> Id::next = <span class="num">1</span>;
+
+<span class="kw">int</span> main() {
+    Id arr[<span class="num">3</span>];
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;array ready\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>ctor 1
+ctor 2
+ctor 3
+array ready
+dtor 3
+dtor 2
+dtor 1</code></pre><p>Array elements are constructed from index 0 upwards and destroyed in reverse order, from the last element down to index 0.</p></div></div>
+<h1 id="part-2-copies-moves-copy-elision" class="part">Part 2 — Copies, Moves &amp; Copy Elision</h1>
+<p>Count exactly which special member function runs. This tests copy vs assignment, moves and C++17 guaranteed elision.</p>
+<h2 id="2-1-copy-constructor-or-copy-assignment">2.1 Copy constructor or copy assignment?</h2>
+<p>Every special member function announces itself.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-copy-vs-assign&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Copy constructor or copy assignment?&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct T {\n    T() { cout &lt;&lt; \&quot;default\\n\&quot;; }\n    T(const T&amp;) { cout &lt;&lt; \&quot;copy ctor\\n\&quot;; }\n    T&amp; operator=(const T&amp;) { cout &lt;&lt; \&quot;copy assign\\n\&quot;; return *this; }\n};\n\nint main() {\n    T a;\n    T b = a;\n    T c(a);\n    T d;\n    d = a;\n    T e{};\n}\n&quot;, &quot;expected&quot;: &quot;default\ncopy ctor\ncopy ctor\ndefault\ncopy assign\ndefault&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Copy constructor or copy assignment?</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> T {
+    T() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;default\n&quot;</span>; }
+    T(<span class="kw">const</span> T&amp;) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;copy ctor\n&quot;</span>; }
+    T&amp; <span class="kw">operator</span>=(<span class="kw">const</span> T&amp;) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;copy assign\n&quot;</span>; <span class="kw">return</span> *<span class="kw">this</span>; }
+};
+
+<span class="kw">int</span> main() {
+    T a;
+    T b = a;
+    T c(a);
+    T d;
+    d = a;
+    T e{};
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>default
+copy ctor
+copy ctor
+default
+copy assign
+default</code></pre><p><code>T b = a;</code> is <strong>initialization</strong>, so it uses the copy constructor even though it has <code>=</code>. Only <code>d = a;</code>, where <code>d</code> already exists, is copy <strong>assignment</strong>. <code>T e{};</code> value-initializes with the default constructor.</p></div></div>
+<h2 id="2-2-push-back-emplace-back-and-moves">2.2 push_back, emplace_back and moves</h2>
+<p><code>reserve(10)</code> guarantees no reallocation, so only the calls you see create objects.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-vector-push&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;push_back, emplace_back and moves&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;vector&gt;\n#include &lt;utility&gt;\nusing namespace std;\n\nstruct T {\n    T() { cout &lt;&lt; \&quot;default\\n\&quot;; }\n    T(int) { cout &lt;&lt; \&quot;int ctor\\n\&quot;; }\n    T(const T&amp;) { cout &lt;&lt; \&quot;copy\\n\&quot;; }\n    T(T&amp;&amp;) noexcept { cout &lt;&lt; \&quot;move\\n\&quot;; }\n};\n\nint main() {\n    vector&lt;T&gt; v;\n    v.reserve(10);\n    T t;\n    v.push_back(t);\n    v.push_back(std::move(t));\n    v.push_back(T{});\n    v.emplace_back(5);\n    v.push_back(7);\n}\n&quot;, &quot;expected&quot;: &quot;default\ncopy\nmove\ndefault\nmove\nint ctor\nint ctor\nmove&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">push_back, emplace_back and moves</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;vector&gt;</span>
+<span class="pre">#include &lt;utility&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> T {
+    T() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;default\n&quot;</span>; }
+    T(<span class="kw">int</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;int ctor\n&quot;</span>; }
+    T(<span class="kw">const</span> T&amp;) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;copy\n&quot;</span>; }
+    T(T&amp;&amp;) <span class="kw">noexcept</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;move\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    <span class="ty">vector</span>&lt;T&gt; v;
+    v.reserve(<span class="num">10</span>);
+    T t;
+    v.push_back(t);
+    v.push_back(<span class="ty">std</span>::move(t));
+    v.push_back(T{});
+    v.emplace_back(<span class="num">5</span>);
+    v.push_back(<span class="num">7</span>);
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>default
+copy
+move
+default
+move
+int ctor
+int ctor
+move</code></pre><p><code>push_back(t)</code> copies an lvalue. <code>push_back(std::move(t))</code> moves. <code>push_back(T{})</code> first builds a temporary (<code>default</code>) and then moves it in. <code>emplace_back(5)</code> constructs the element <strong>in place</strong> from the argument: just <code>int ctor</code>. <code>push_back(7)</code> converts 7 to a temporary <code>T</code> (<code>int ctor</code>) and then moves that temporary into the vector.</p></div></div>
+<h2 id="2-3-guaranteed-elision-vs-returning-a-parameter">2.3 Guaranteed elision vs returning a parameter</h2>
+<p><code>make()</code> returns a prvalue; <code>pass()</code> returns its own parameter.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-elision&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Guaranteed elision vs returning a parameter&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct T {\n    T() { cout &lt;&lt; \&quot;ctor\\n\&quot;; }\n    T(const T&amp;) { cout &lt;&lt; \&quot;copy\\n\&quot;; }\n    T(T&amp;&amp;) { cout &lt;&lt; \&quot;move\\n\&quot;; }\n    ~T() { cout &lt;&lt; \&quot;dtor\\n\&quot;; }\n};\n\nT make() { return T(); }\nT pass(T x) { cout &lt;&lt; \&quot;in pass\\n\&quot;; return x; }\n\nint main() {\n    T a = make();\n    cout &lt;&lt; \&quot;--\\n\&quot;;\n    T b = pass(T());\n    cout &lt;&lt; \&quot;--\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;ctor\n--\nctor\nin pass\nmove\ndtor\n--\ndtor\ndtor&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Guaranteed elision vs returning a parameter</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> T {
+    T() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;ctor\n&quot;</span>; }
+    T(<span class="kw">const</span> T&amp;) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;copy\n&quot;</span>; }
+    T(T&amp;&amp;) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;move\n&quot;</span>; }
+    ~T() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;dtor\n&quot;</span>; }
+};
+
+T make() { <span class="kw">return</span> T(); }
+T pass(T x) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;in pass\n&quot;</span>; <span class="kw">return</span> x; }
+
+<span class="kw">int</span> main() {
+    T a = make();
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;--\n&quot;</span>;
+    T b = pass(T());
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;--\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>ctor
+--
+ctor
+in pass
+move
+dtor
+--
+dtor
+dtor</code></pre><p>Since C++17, a prvalue like <code>T()</code> initializes its final destination directly: <code>make()</code> costs one <code>ctor</code>, no copy or move. In <code>pass(T())</code> the argument prvalue becomes the parameter <code>x</code> directly (<code>ctor</code>). A <strong>parameter</strong> can never be elided into the return value, so <code>return x;</code> performs an implicit <strong>move</strong> into <code>b</code>. The parameter is destroyed before the next statement (<code>dtor</code> before <code>--</code>). At the end of <code>main</code>, <code>b</code> and <code>a</code> are destroyed.</p></div></div>
+<h2 id="2-4-what-is-left-after-a-move">2.4 What is left after a move</h2>
+<p>A move constructor that transfers ownership with a flag.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-moved-from&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;What is left after a move&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;string&gt;\n#include &lt;utility&gt;\nusing namespace std;\n\nstruct Buffer {\n    string name;\n    bool owns;\n    explicit Buffer(string n) : name(std::move(n)), owns(true) {}\n    Buffer(Buffer&amp;&amp; o) noexcept : name(o.name), owns(o.owns) {\n        o.owns = false;\n        cout &lt;&lt; \&quot;move \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;;\n    }\n    ~Buffer() { cout &lt;&lt; (owns ? \&quot;free \&quot; : \&quot;skip \&quot;) &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nint main() {\n    Buffer a(\&quot;A\&quot;);\n    Buffer b = std::move(a);\n    cout &lt;&lt; \&quot;a.owns=\&quot; &lt;&lt; a.owns &lt;&lt; \&quot; b.owns=\&quot; &lt;&lt; b.owns &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;move A\na.owns=0 b.owns=1\nfree A\nskip A&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">What is left after a move</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;string&gt;</span>
+<span class="pre">#include &lt;utility&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Buffer {
+    <span class="ty">string</span> name;
+    <span class="kw">bool</span> owns;
+    <span class="kw">explicit</span> Buffer(<span class="ty">string</span> n) : name(<span class="ty">std</span>::move(n)), owns(<span class="kw">true</span>) {}
+    Buffer(Buffer&amp;&amp; o) <span class="kw">noexcept</span> : name(o.name), owns(o.owns) {
+        o.owns = <span class="kw">false</span>;
+        <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;move &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    }
+    ~Buffer() { <span class="ty">cout</span> &lt;&lt; (owns ? <span class="str">&quot;free &quot;</span> : <span class="str">&quot;skip &quot;</span>) &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Buffer a(<span class="str">&quot;A&quot;</span>);
+    Buffer b = <span class="ty">std</span>::move(a);
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;a.owns=&quot;</span> &lt;&lt; a.owns &lt;&lt; <span class="str">&quot; b.owns=&quot;</span> &lt;&lt; b.owns &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>move A
+a.owns=0 b.owns=1
+free A
+skip A</code></pre><p>The move constructor copies <code>name</code> (it uses <code>o.name</code>, an lvalue) and takes ownership by clearing <code>o.owns</code>. <code>bool</code> prints as <code>0</code>/<code>1</code> without <code>boolalpha</code>. Locals are destroyed in reverse order: <code>b</code> (owner, prints <code>free</code>) and then <code>a</code> (moved-from, prints <code>skip</code>). A moved-from object must stay <strong>valid and destructible</strong>.</p></div></div>
+<h1 id="part-3-inheritance-virtual-dispatch" class="part">Part 3 — Inheritance &amp; Virtual Dispatch</h1>
+<p>Which function runs depends on whether it is virtual and on the static type of the expression.</p>
+<h2 id="3-1-virtual-vs-non-virtual-through-a-base-reference">3.1 Virtual vs non-virtual through a base reference</h2>
+<p><code>name()</code> is not virtual, <code>speak()</code> is.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-virtual-vs-nonvirtual&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Virtual vs non-virtual through a base reference&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Animal {\n    void name() const { cout &lt;&lt; \&quot;Animal::name\\n\&quot;; }\n    virtual void speak() const { cout &lt;&lt; \&quot;...\\n\&quot;; }\n    virtual ~Animal() = default;\n};\n\nstruct Dog : Animal {\n    void name() const { cout &lt;&lt; \&quot;Dog::name\\n\&quot;; }\n    void speak() const override { cout &lt;&lt; \&quot;Woof\\n\&quot;; }\n};\n\nint main() {\n    Dog d;\n    Animal&amp; r = d;\n    Animal* p = &amp;d;\n    r.name();\n    r.speak();\n    p-&gt;name();\n    p-&gt;speak();\n    d.name();\n    d.Animal::speak();\n}\n&quot;, &quot;expected&quot;: &quot;Animal::name\nWoof\nAnimal::name\nWoof\nDog::name\n...&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Virtual vs non-virtual through a base reference</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Animal {
+    <span class="kw">void</span> name() <span class="kw">const</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Animal::name\n&quot;</span>; }
+    <span class="kw">virtual</span> <span class="kw">void</span> speak() <span class="kw">const</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;...\n&quot;</span>; }
+    <span class="kw">virtual</span> ~Animal() = <span class="kw">default</span>;
+};
+
+<span class="kw">struct</span> Dog : Animal {
+    <span class="kw">void</span> name() <span class="kw">const</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Dog::name\n&quot;</span>; }
+    <span class="kw">void</span> speak() <span class="kw">const</span> <span class="kw">override</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Woof\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Dog d;
+    Animal&amp; r = d;
+    Animal* p = &amp;d;
+    r.name();
+    r.speak();
+    p-&gt;name();
+    p-&gt;speak();
+    d.name();
+    d.Animal::speak();
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>Animal::name
+Woof
+Animal::name
+Woof
+Dog::name
+...</code></pre><p>Non-virtual calls are bound at compile time by the <strong>static type</strong> (<code>Animal&amp;</code> / <code>Animal*</code> → <code>Animal::name</code>). Virtual calls use the <strong>dynamic type</strong> (<code>Dog</code>). <code>d.Animal::speak()</code> uses qualified lookup, which turns off virtual dispatch.</p></div></div>
+<h2 id="3-2-default-arguments-of-virtual-functions">3.2 Default arguments of virtual functions</h2>
+<p>The base and derived versions declare <em>different</em> default values.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-default-args&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Default arguments of virtual functions&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Base {\n    virtual void show(int x = 1) const { cout &lt;&lt; \&quot;Base \&quot; &lt;&lt; x &lt;&lt; &#x27;\\n&#x27;; }\n    virtual ~Base() = default;\n};\n\nstruct Derived : Base {\n    void show(int x = 2) const override { cout &lt;&lt; \&quot;Derived \&quot; &lt;&lt; x &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nint main() {\n    Derived d;\n    Base&amp; b = d;\n    b.show();\n    d.show();\n    b.show(5);\n}\n&quot;, &quot;expected&quot;: &quot;Derived 1\nDerived 2\nDerived 5&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Default arguments of virtual functions</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Base {
+    <span class="kw">virtual</span> <span class="kw">void</span> show(<span class="kw">int</span> x = <span class="num">1</span>) <span class="kw">const</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Base &quot;</span> &lt;&lt; x &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    <span class="kw">virtual</span> ~Base() = <span class="kw">default</span>;
+};
+
+<span class="kw">struct</span> Derived : Base {
+    <span class="kw">void</span> show(<span class="kw">int</span> x = <span class="num">2</span>) <span class="kw">const</span> <span class="kw">override</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Derived &quot;</span> &lt;&lt; x &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Derived d;
+    Base&amp; b = d;
+    b.show();
+    d.show();
+    b.show(<span class="num">5</span>);
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>Derived 1
+Derived 2
+Derived 5</code></pre><p>The <strong>function body</strong> is chosen at run time (always <code>Derived::show</code>), but <strong>default arguments</strong> are taken from the static type at compile time. Through <code>Base&amp;</code> the default is 1; through <code>Derived</code> it is 2. Rule: never give overriding functions different default arguments.</p></div></div>
+<h2 id="3-3-object-slicing">3.3 Object slicing</h2>
+<p>A <code>Circle</code> passed by value and by reference.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-slicing&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Object slicing&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\n\nstruct Shape {\n    virtual string name() const { return \&quot;Shape\&quot;; }\n    virtual ~Shape() = default;\n};\n\nstruct Circle : Shape {\n    string name() const override { return \&quot;Circle\&quot;; }\n};\n\nvoid byValue(Shape s) { cout &lt;&lt; \&quot;byValue: \&quot; &lt;&lt; s.name() &lt;&lt; &#x27;\\n&#x27;; }\nvoid byRef(const Shape&amp; s) { cout &lt;&lt; \&quot;byRef: \&quot; &lt;&lt; s.name() &lt;&lt; &#x27;\\n&#x27;; }\n\nint main() {\n    Circle c;\n    byValue(c);\n    byRef(c);\n    Shape copy = c;\n    cout &lt;&lt; \&quot;copy: \&quot; &lt;&lt; copy.name() &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;byValue: Shape\nbyRef: Circle\ncopy: Shape&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Object slicing</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;string&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Shape {
+    <span class="kw">virtual</span> <span class="ty">string</span> name() <span class="kw">const</span> { <span class="kw">return</span> <span class="str">&quot;Shape&quot;</span>; }
+    <span class="kw">virtual</span> ~Shape() = <span class="kw">default</span>;
+};
+
+<span class="kw">struct</span> Circle : Shape {
+    <span class="ty">string</span> name() <span class="kw">const</span> <span class="kw">override</span> { <span class="kw">return</span> <span class="str">&quot;Circle&quot;</span>; }
+};
+
+<span class="kw">void</span> byValue(Shape s) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;byValue: &quot;</span> &lt;&lt; s.name() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+<span class="kw">void</span> byRef(<span class="kw">const</span> Shape&amp; s) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;byRef: &quot;</span> &lt;&lt; s.name() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+
+<span class="kw">int</span> main() {
+    Circle c;
+    byValue(c);
+    byRef(c);
+    Shape copy = c;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;copy: &quot;</span> &lt;&lt; copy.name() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>byValue: Shape
+byRef: Circle
+copy: Shape</code></pre><p>Passing by value or assigning to a <code>Shape</code> object copies only the <code>Shape</code> part: the object really is a <code>Shape</code>, so its vptr points to Shape's vtable. Polymorphism needs a <strong>reference or pointer</strong>.</p></div></div>
+<h2 id="3-4-name-hiding-and-using-declarations">3.4 Name hiding and using-declarations</h2>
+<p><code>Derived</code> declares one <code>f</code> and hides the others; <code>Fixed</code> brings them back.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-name-hiding&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Name hiding and using-declarations&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Base {\n    void f(int) { cout &lt;&lt; \&quot;Base::f(int)\\n\&quot;; }\n    void f(double) { cout &lt;&lt; \&quot;Base::f(double)\\n\&quot;; }\n};\n\nstruct Derived : Base {\n    void f(double) { cout &lt;&lt; \&quot;Derived::f(double)\\n\&quot;; }\n};\n\nstruct Fixed : Base {\n    using Base::f;\n    void f(double) { cout &lt;&lt; \&quot;Fixed::f(double)\\n\&quot;; }\n};\n\nint main() {\n    Derived d;\n    d.f(1);\n    d.f(2.5);\n    Fixed x;\n    x.f(1);\n    x.f(2.5);\n}\n&quot;, &quot;expected&quot;: &quot;Derived::f(double)\nDerived::f(double)\nBase::f(int)\nFixed::f(double)&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Name hiding and using-declarations</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Base {
+    <span class="kw">void</span> f(<span class="kw">int</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Base::f(int)\n&quot;</span>; }
+    <span class="kw">void</span> f(<span class="kw">double</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Base::f(double)\n&quot;</span>; }
+};
+
+<span class="kw">struct</span> Derived : Base {
+    <span class="kw">void</span> f(<span class="kw">double</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Derived::f(double)\n&quot;</span>; }
+};
+
+<span class="kw">struct</span> Fixed : Base {
+    <span class="kw">using</span> Base::f;
+    <span class="kw">void</span> f(<span class="kw">double</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Fixed::f(double)\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Derived d;
+    d.f(<span class="num">1</span>);
+    d.f(<span class="num">2.5</span>);
+    Fixed x;
+    x.f(<span class="num">1</span>);
+    x.f(<span class="num">2.5</span>);
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>Derived::f(double)
+Derived::f(double)
+Base::f(int)
+Fixed::f(double)</code></pre><p>Any <code>f</code> declared in <code>Derived</code> <strong>hides every</strong> <code>Base::f</code>, so <code>d.f(1)</code> converts 1 to <code>double</code> and calls <code>Derived::f(double)</code>. <code>using Base::f;</code> makes the base overloads visible again; <code>Fixed::f(double)</code> still wins for <code>double</code> because a derived member with the same signature hides the using-declared one.</p></div></div>
+<h1 id="part-4-virtual-calls-in-constructors-destructors" class="part">Part 4 — Virtual Calls in Constructors &amp; Destructors</h1>
+<p>During construction and destruction an object is only as derived as the part that currently exists.</p>
+<h2 id="4-1-virtual-calls-during-construction-and-destruction">4.1 Virtual calls during construction and destruction</h2>
+<p>Both constructors and destructors call the virtual <code>hello()</code>.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-virtual-in-ctor&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Virtual calls during construction and destruction&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Base {\n    Base() { cout &lt;&lt; \&quot;Base ctor calls: \&quot;; hello(); }\n    virtual ~Base() { cout &lt;&lt; \&quot;Base dtor calls: \&quot;; hello(); }\n    virtual void hello() const { cout &lt;&lt; \&quot;Base::hello\\n\&quot;; }\n    void greet() const { hello(); }\n};\n\nstruct Derived : Base {\n    Derived() { cout &lt;&lt; \&quot;Derived ctor calls: \&quot;; hello(); }\n    ~Derived() override { cout &lt;&lt; \&quot;Derived dtor calls: \&quot;; hello(); }\n    void hello() const override { cout &lt;&lt; \&quot;Derived::hello\\n\&quot;; }\n};\n\nint main() {\n    Derived d;\n    cout &lt;&lt; \&quot;main calls: \&quot;;\n    d.greet();\n}\n&quot;, &quot;expected&quot;: &quot;Base ctor calls: Base::hello\nDerived ctor calls: Derived::hello\nmain calls: Derived::hello\nDerived dtor calls: Derived::hello\nBase dtor calls: Base::hello&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Virtual calls during construction and destruction</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Base {
+    Base() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Base ctor calls: &quot;</span>; hello(); }
+    <span class="kw">virtual</span> ~Base() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Base dtor calls: &quot;</span>; hello(); }
+    <span class="kw">virtual</span> <span class="kw">void</span> hello() <span class="kw">const</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Base::hello\n&quot;</span>; }
+    <span class="kw">void</span> greet() <span class="kw">const</span> { hello(); }
+};
+
+<span class="kw">struct</span> Derived : Base {
+    Derived() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Derived ctor calls: &quot;</span>; hello(); }
+    ~Derived() <span class="kw">override</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Derived dtor calls: &quot;</span>; hello(); }
+    <span class="kw">void</span> hello() <span class="kw">const</span> <span class="kw">override</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Derived::hello\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Derived d;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;main calls: &quot;</span>;
+    d.greet();
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>Base ctor calls: Base::hello
+Derived ctor calls: Derived::hello
+main calls: Derived::hello
+Derived dtor calls: Derived::hello
+Base dtor calls: Base::hello</code></pre><p>While <code>Base()</code> runs, the <code>Derived</code> part does not exist yet, so the object's dynamic type is <code>Base</code> and <code>hello()</code> calls <code>Base::hello</code>. The same happens in reverse in <code>~Base()</code>: the <code>Derived</code> part is already gone. In between, normal virtual dispatch reaches <code>Derived::hello</code>.</p></div></div>
+<h2 id="4-2-deleting-through-a-base-pointer">4.2 Deleting through a base pointer</h2>
+<p>The base destructor is virtual, as it must be.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-virtual-dtor&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Deleting through a base pointer&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;memory&gt;\nusing namespace std;\n\nstruct Base {\n    virtual ~Base() { cout &lt;&lt; \&quot;~Base\\n\&quot;; }\n};\n\nstruct Derived : Base {\n    unique_ptr&lt;int&gt; data = make_unique&lt;int&gt;(42);\n    ~Derived() override { cout &lt;&lt; \&quot;~Derived, data=\&quot; &lt;&lt; *data &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nint main() {\n    Base* p = new Derived;\n    cout &lt;&lt; \&quot;deleting\\n\&quot;;\n    delete p;\n    cout &lt;&lt; \&quot;done\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;deleting\n~Derived, data=42\n~Base\ndone&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Deleting through a base pointer</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;memory&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Base {
+    <span class="kw">virtual</span> ~Base() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;~Base\n&quot;</span>; }
+};
+
+<span class="kw">struct</span> Derived : Base {
+    <span class="ty">unique_ptr</span>&lt;<span class="kw">int</span>&gt; data = make_unique&lt;<span class="kw">int</span>&gt;(<span class="num">42</span>);
+    ~Derived() <span class="kw">override</span> { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;~Derived, data=&quot;</span> &lt;&lt; *data &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    Base* p = <span class="kw">new</span> Derived;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;deleting\n&quot;</span>;
+    <span class="kw">delete</span> p;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;done\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>deleting
+~Derived, data=42
+~Base
+done</code></pre><p>Because <code>~Base</code> is virtual, <code>delete p</code> starts with <code>~Derived</code> (whose member <code>data</code> is still alive in its body), then destroys members, then runs <code>~Base</code>. Without <code>virtual</code>, this <code>delete</code> would be <strong>undefined behaviour</strong>.</p></div></div><h1 id="part-5-static-global-initialization" class="part">Part 5 — Static &amp; Global Initialization</h1>
+<p>Globals, function-local statics and static members each have their own lifetime rules.</p>
+<h2 id="5-1-globals-live-outside-main">5.1 Globals live outside main</h2>
+<p>Two global objects and one local object.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-globals&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Globals live outside main&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Log {\n    const char* name;\n    explicit Log(const char* n) : name(n) { std::cout &lt;&lt; \&quot;ctor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n    ~Log() { std::cout &lt;&lt; \&quot;dtor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nLog g1(\&quot;global 1\&quot;);\nLog g2(\&quot;global 2\&quot;);\n\nint main() {\n    cout &lt;&lt; \&quot;main starts\\n\&quot;;\n    Log local(\&quot;local\&quot;);\n    cout &lt;&lt; \&quot;main ends\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;ctor global 1\nctor global 2\nmain starts\nctor local\nmain ends\ndtor local\ndtor global 2\ndtor global 1&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Globals live outside main</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Log {
+    <span class="kw">const</span> <span class="kw">char</span>* name;
+    <span class="kw">explicit</span> Log(<span class="kw">const</span> <span class="kw">char</span>* n) : name(n) { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;ctor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Log() { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;dtor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+Log g1(<span class="str">&quot;global 1&quot;</span>);
+Log g2(<span class="str">&quot;global 2&quot;</span>);
+
+<span class="kw">int</span> main() {
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;main starts\n&quot;</span>;
+    Log local(<span class="str">&quot;local&quot;</span>);
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;main ends\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>ctor global 1
+ctor global 2
+main starts
+ctor local
+main ends
+dtor local
+dtor global 2
+dtor global 1</code></pre><p>Globals in one file are constructed <strong>before <code>main</code></strong>, top to bottom. After <code>main</code> returns, locals are already gone and globals are destroyed in reverse order of construction.</p></div></div>
+<h2 id="5-2-function-local-statics-meyers-singleton">5.2 Function-local statics (Meyers singleton)</h2>
+<p><code>instance()</code> is called twice.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-local-static&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Function-local statics (Meyers singleton)&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Log {\n    const char* name;\n    explicit Log(const char* n) : name(n) { std::cout &lt;&lt; \&quot;ctor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n    ~Log() { std::cout &lt;&lt; \&quot;dtor \&quot; &lt;&lt; name &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nLog&amp; instance() {\n    static Log s(\&quot;singleton\&quot;);\n    return s;\n}\n\nint main() {\n    cout &lt;&lt; \&quot;before\\n\&quot;;\n    instance();\n    instance();\n    cout &lt;&lt; \&quot;after\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;before\nctor singleton\nafter\ndtor singleton&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Function-local statics (Meyers singleton)</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Log {
+    <span class="kw">const</span> <span class="kw">char</span>* name;
+    <span class="kw">explicit</span> Log(<span class="kw">const</span> <span class="kw">char</span>* n) : name(n) { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;ctor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Log() { <span class="ty">std</span>::<span class="ty">cout</span> &lt;&lt; <span class="str">&quot;dtor &quot;</span> &lt;&lt; name &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+Log&amp; instance() {
+    <span class="kw">static</span> Log s(<span class="str">&quot;singleton&quot;</span>);
+    <span class="kw">return</span> s;
+}
+
+<span class="kw">int</span> main() {
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;before\n&quot;</span>;
+    instance();
+    instance();
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;after\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>before
+ctor singleton
+after
+dtor singleton</code></pre><p>A function-local <code>static</code> is constructed the <strong>first time</strong> control passes through its declaration (thread-safe since C++11) and only once. It is destroyed after <code>main</code> returns.</p></div></div>
+<h2 id="5-3-static-member-counters">5.3 Static member counters</h2>
+<p>A class counts live and created objects.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-static-counter&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Static member counters&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Counted {\n    static int alive;\n    static int created;\n    Counted() { ++alive; ++created; }\n    Counted(const Counted&amp;) { ++alive; ++created; }\n    ~Counted() { --alive; }\n};\nint Counted::alive = 0;\nint Counted::created = 0;\n\nint main() {\n    Counted a;\n    {\n        Counted b;\n        Counted c = b;\n        cout &lt;&lt; Counted::alive &lt;&lt; &#x27; &#x27; &lt;&lt; Counted::created &lt;&lt; &#x27;\\n&#x27;;\n    }\n    cout &lt;&lt; Counted::alive &lt;&lt; &#x27; &#x27; &lt;&lt; Counted::created &lt;&lt; &#x27;\\n&#x27;;\n    Counted* p = new Counted[2];\n    cout &lt;&lt; Counted::alive &lt;&lt; &#x27; &#x27; &lt;&lt; Counted::created &lt;&lt; &#x27;\\n&#x27;;\n    delete[] p;\n    cout &lt;&lt; Counted::alive &lt;&lt; &#x27; &#x27; &lt;&lt; Counted::created &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;3 3\n1 3\n3 5\n1 5&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Static member counters</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Counted {
+    <span class="kw">static</span> <span class="kw">int</span> alive;
+    <span class="kw">static</span> <span class="kw">int</span> created;
+    Counted() { ++alive; ++created; }
+    Counted(<span class="kw">const</span> Counted&amp;) { ++alive; ++created; }
+    ~Counted() { --alive; }
+};
+<span class="kw">int</span> Counted::alive = <span class="num">0</span>;
+<span class="kw">int</span> Counted::created = <span class="num">0</span>;
+
+<span class="kw">int</span> main() {
+    Counted a;
+    {
+        Counted b;
+        Counted c = b;
+        <span class="ty">cout</span> &lt;&lt; Counted::alive &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; Counted::created &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    }
+    <span class="ty">cout</span> &lt;&lt; Counted::alive &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; Counted::created &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    Counted* p = <span class="kw">new</span> Counted[<span class="num">2</span>];
+    <span class="ty">cout</span> &lt;&lt; Counted::alive &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; Counted::created &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">delete</span>[] p;
+    <span class="ty">cout</span> &lt;&lt; Counted::alive &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; Counted::created &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>3 3
+1 3
+3 5
+1 5</code></pre><p>A static member is shared by all objects. <code>a</code>, <code>b</code> and the copy <code>c</code> give 3 alive / 3 created. Leaving the block destroys <code>b</code> and <code>c</code>. The array adds 2 more objects, and <code>delete[]</code> destroys both.</p></div></div>
+<h1 id="part-6-operator-overloading" class="part">Part 6 — Operator Overloading</h1>
+<p>Overloaded operators are just functions: predict which one runs and what it returns.</p>
+<h2 id="6-1-prefix-vs-postfix-increment">6.1 Prefix vs postfix increment</h2>
+<p>A user-defined counter plus the built-in <code>int</code> versions.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-prefix-postfix&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Prefix vs postfix increment&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Counter {\n    int v = 0;\n    Counter&amp; operator++() { ++v; cout &lt;&lt; \&quot;prefix\\n\&quot;; return *this; }\n    Counter operator++(int) { Counter old = *this; ++v; cout &lt;&lt; \&quot;postfix\\n\&quot;; return old; }\n};\n\nint main() {\n    Counter c;\n    Counter a = c++;\n    Counter&amp; b = ++c;\n    cout &lt;&lt; \&quot;a.v=\&quot; &lt;&lt; a.v &lt;&lt; \&quot; b.v=\&quot; &lt;&lt; b.v &lt;&lt; \&quot; c.v=\&quot; &lt;&lt; c.v &lt;&lt; &#x27;\\n&#x27;;\n    int i = 5;\n    int x = i++ + 10;\n    int y = ++i * 2;\n    cout &lt;&lt; x &lt;&lt; &#x27; &#x27; &lt;&lt; y &lt;&lt; &#x27; &#x27; &lt;&lt; i &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;postfix\nprefix\na.v=0 b.v=2 c.v=2\n15 14 7&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Prefix vs postfix increment</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Counter {
+    <span class="kw">int</span> v = <span class="num">0</span>;
+    Counter&amp; <span class="kw">operator</span>++() { ++v; <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;prefix\n&quot;</span>; <span class="kw">return</span> *<span class="kw">this</span>; }
+    Counter <span class="kw">operator</span>++(<span class="kw">int</span>) { Counter old = *<span class="kw">this</span>; ++v; <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;postfix\n&quot;</span>; <span class="kw">return</span> old; }
+};
+
+<span class="kw">int</span> main() {
+    Counter c;
+    Counter a = c++;
+    Counter&amp; b = ++c;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;a.v=&quot;</span> &lt;&lt; a.v &lt;&lt; <span class="str">&quot; b.v=&quot;</span> &lt;&lt; b.v &lt;&lt; <span class="str">&quot; c.v=&quot;</span> &lt;&lt; c.v &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">int</span> i = <span class="num">5</span>;
+    <span class="kw">int</span> x = i++ + <span class="num">10</span>;
+    <span class="kw">int</span> y = ++i * <span class="num">2</span>;
+    <span class="ty">cout</span> &lt;&lt; x &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; y &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; i &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>postfix
+prefix
+a.v=0 b.v=2 c.v=2
+15 14 7</code></pre><p>Postfix returns a <strong>copy of the old value</strong> (a.v = 0) and increments; prefix increments and returns a <strong>reference</strong> to the object itself, so <code>b</code> is <code>c</code>. For <code>int</code>: <code>i++ + 10</code> uses 5 (i becomes 6), <code>++i * 2</code> makes i 7 and gives 14.</p></div></div>
+<h2 id="6-2-arithmetic-operators-and-precedence">6.2 Arithmetic operators and precedence</h2>
+<p><code>operator+</code>, <code>operator*</code> and a defaulted <code>operator==</code>.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-vec-operators&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Arithmetic operators and precedence&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Vec {\n    int x, y;\n    bool operator==(const Vec&amp;) const = default;\n};\n\nVec operator+(Vec a, Vec b) { return {a.x + b.x, a.y + b.y}; }\nVec operator*(Vec a, int k) { return {a.x * k, a.y * k}; }\nostream&amp; operator&lt;&lt;(ostream&amp; os, const Vec&amp; v) { return os &lt;&lt; &#x27;(&#x27; &lt;&lt; v.x &lt;&lt; &#x27;,&#x27; &lt;&lt; v.y &lt;&lt; &#x27;)&#x27;; }\n\nint main() {\n    Vec a{1, 2}, b{3, 4};\n    cout &lt;&lt; a + b &lt;&lt; &#x27; &#x27; &lt;&lt; a + b * 2 &lt;&lt; &#x27; &#x27; &lt;&lt; (a + b) * 2 &lt;&lt; &#x27;\\n&#x27;;\n    cout &lt;&lt; boolalpha &lt;&lt; (a + b == Vec{4, 6}) &lt;&lt; &#x27; &#x27; &lt;&lt; (a == b) &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;(4,6) (7,10) (8,12)\ntrue false&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Arithmetic operators and precedence</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Vec {
+    <span class="kw">int</span> x, y;
+    <span class="kw">bool</span> <span class="kw">operator</span>==(<span class="kw">const</span> Vec&amp;) <span class="kw">const</span> = <span class="kw">default</span>;
+};
+
+Vec <span class="kw">operator</span>+(Vec a, Vec b) { <span class="kw">return</span> {a.x + b.x, a.y + b.y}; }
+Vec <span class="kw">operator</span>*(Vec a, <span class="kw">int</span> k) { <span class="kw">return</span> {a.x * k, a.y * k}; }
+<span class="ty">ostream</span>&amp; <span class="kw">operator</span>&lt;&lt;(<span class="ty">ostream</span>&amp; os, <span class="kw">const</span> Vec&amp; v) { <span class="kw">return</span> os &lt;&lt; <span class="str">&#x27;(&#x27;</span> &lt;&lt; v.x &lt;&lt; <span class="str">&#x27;,&#x27;</span> &lt;&lt; v.y &lt;&lt; <span class="str">&#x27;)&#x27;</span>; }
+
+<span class="kw">int</span> main() {
+    Vec a{<span class="num">1</span>, <span class="num">2</span>}, b{<span class="num">3</span>, <span class="num">4</span>};
+    <span class="ty">cout</span> &lt;&lt; a + b &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; a + b * <span class="num">2</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; (a + b) * <span class="num">2</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; boolalpha &lt;&lt; (a + b == Vec{<span class="num">4</span>, <span class="num">6</span>}) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; (a == b) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>(4,6) (7,10) (8,12)
+true false</code></pre><p>Overloaded operators keep the built-in <strong>precedence</strong>: <code>a + b * 2</code> is <code>a + (b * 2)</code> = (1,2)+(6,8). <code>+</code> binds tighter than <code>&lt;&lt;</code> and <code>==</code>. The defaulted <code>operator==</code> compares members one by one.</p></div></div>
+<h2 id="6-3-defaulted-and-sorting">6.3 Defaulted &lt;=&gt; and sorting</h2>
+<p>A version number compared member by member.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-spaceship&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Defaulted &lt;=&gt; and sorting&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;vector&gt;\n#include &lt;algorithm&gt;\n#include &lt;compare&gt;\nusing namespace std;\n\nstruct Version {\n    int major, minor;\n    auto operator&lt;=&gt;(const Version&amp;) const = default;\n};\n\nint main() {\n    vector&lt;Version&gt; v{{1, 10}, {1, 2}, {0, 99}, {2, 0}};\n    sort(v.begin(), v.end());\n    for (const auto&amp; x : v) cout &lt;&lt; x.major &lt;&lt; &#x27;.&#x27; &lt;&lt; x.minor &lt;&lt; &#x27; &#x27;;\n    cout &lt;&lt; &#x27;\\n&#x27; &lt;&lt; boolalpha &lt;&lt; (Version{1, 2} &lt; Version{1, 10}) &lt;&lt; &#x27; &#x27;\n         &lt;&lt; (Version{2, 0} &gt; Version{1, 99}) &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;0.99 1.2 1.10 2.0\ntrue true&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Defaulted &lt;=&gt; and sorting</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;vector&gt;</span>
+<span class="pre">#include &lt;algorithm&gt;</span>
+<span class="pre">#include &lt;compare&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Version {
+    <span class="kw">int</span> major, minor;
+    <span class="kw">auto</span> <span class="kw">operator</span>&lt;=&gt;(<span class="kw">const</span> Version&amp;) <span class="kw">const</span> = <span class="kw">default</span>;
+};
+
+<span class="kw">int</span> main() {
+    <span class="ty">vector</span>&lt;Version&gt; v{{<span class="num">1</span>, <span class="num">10</span>}, {<span class="num">1</span>, <span class="num">2</span>}, {<span class="num">0</span>, <span class="num">99</span>}, {<span class="num">2</span>, <span class="num">0</span>}};
+    sort(v.begin(), v.end());
+    <span class="kw">for</span> (<span class="kw">const</span> <span class="kw">auto</span>&amp; x : v) <span class="ty">cout</span> &lt;&lt; x.major &lt;&lt; <span class="str">&#x27;.&#x27;</span> &lt;&lt; x.minor &lt;&lt; <span class="str">&#x27; &#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span> &lt;&lt; boolalpha &lt;&lt; (Version{<span class="num">1</span>, <span class="num">2</span>} &lt; Version{<span class="num">1</span>, <span class="num">10</span>}) &lt;&lt; <span class="str">&#x27; &#x27;</span>
+         &lt;&lt; (Version{<span class="num">2</span>, <span class="num">0</span>} &gt; Version{<span class="num">1</span>, <span class="num">99</span>}) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>0.99 1.2 1.10 2.0
+true true</code></pre><p>A defaulted <code>&lt;=&gt;</code> compares members <strong>in declaration order</strong> (lexicographically): first <code>major</code>, then <code>minor</code>. It also generates <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, so <code>sort</code> works. 1.2 &lt; 1.10 because 2 &lt; 10 as integers (not as text).</p></div></div>
+<h1 id="part-7-references-pointers" class="part">Part 7 — References &amp; Pointers</h1>
+<p>Aliases, re-seating and pointer arithmetic: classic whiteboard traps.</p>
+<h2 id="7-1-a-reference-cannot-be-re-seated">7.1 A reference cannot be re-seated</h2>
+<p>Watch what <code>r = b;</code> really does.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-references&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;A reference cannot be re-seated&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int a = 1, b = 2;\n    int&amp; r = a;\n    r = b;\n    b = 3;\n    cout &lt;&lt; a &lt;&lt; &#x27; &#x27; &lt;&lt; b &lt;&lt; &#x27; &#x27; &lt;&lt; r &lt;&lt; &#x27;\\n&#x27;;\n    r++;\n    cout &lt;&lt; a &lt;&lt; &#x27;\\n&#x27;;\n    const int&amp; cr = a + 10;\n    a = 100;\n    cout &lt;&lt; cr &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;2 3 2\n3\n13&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">A reference cannot be re-seated</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> a = <span class="num">1</span>, b = <span class="num">2</span>;
+    <span class="kw">int</span>&amp; r = a;
+    r = b;
+    b = <span class="num">3</span>;
+    <span class="ty">cout</span> &lt;&lt; a &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; b &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; r &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    r++;
+    <span class="ty">cout</span> &lt;&lt; a &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">const</span> <span class="kw">int</span>&amp; cr = a + <span class="num">10</span>;
+    a = <span class="num">100</span>;
+    <span class="ty">cout</span> &lt;&lt; cr &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>2 3 2
+3
+13</code></pre><p><code>r = b;</code> does not make <code>r</code> refer to <code>b</code>; it <strong>assigns</strong> b's value (2) to <code>a</code>. Later changes to <code>b</code> don't affect <code>r</code>. <code>r++</code> increments <code>a</code>. <code>const int&amp; cr = a + 10;</code> binds to a temporary holding 13, so changing <code>a</code> afterwards does not change <code>cr</code>.</p></div></div>
+<h2 id="7-2-changing-a-caller-s-pointer">7.2 Changing a caller's pointer</h2>
+<p>Three ways to try to re-point <code>p</code> inside a function.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-pointer-to-pointer&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Changing a caller&#x27;s pointer&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nvoid reseatByValue(int* p) { static int other = 99; p = &amp;other; }\nvoid reseatByPtr(int** pp) { static int other = 77; *pp = &amp;other; }\nvoid reseatByRef(int*&amp; p) { static int other = 55; p = &amp;other; }\n\nint main() {\n    int x = 1;\n    int* p = &amp;x;\n    reseatByValue(p);\n    cout &lt;&lt; *p &lt;&lt; &#x27;\\n&#x27;;\n    reseatByPtr(&amp;p);\n    cout &lt;&lt; *p &lt;&lt; &#x27;\\n&#x27;;\n    reseatByRef(p);\n    cout &lt;&lt; *p &lt;&lt; &#x27;\\n&#x27;;\n    *p = 0;\n    reseatByPtr(&amp;p);\n    cout &lt;&lt; *p &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;1\n77\n55\n77&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Changing a caller's pointer</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">void</span> reseatByValue(<span class="kw">int</span>* p) { <span class="kw">static</span> <span class="kw">int</span> other = <span class="num">99</span>; p = &amp;other; }
+<span class="kw">void</span> reseatByPtr(<span class="kw">int</span>** pp) { <span class="kw">static</span> <span class="kw">int</span> other = <span class="num">77</span>; *pp = &amp;other; }
+<span class="kw">void</span> reseatByRef(<span class="kw">int</span>*&amp; p) { <span class="kw">static</span> <span class="kw">int</span> other = <span class="num">55</span>; p = &amp;other; }
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> x = <span class="num">1</span>;
+    <span class="kw">int</span>* p = &amp;x;
+    reseatByValue(p);
+    <span class="ty">cout</span> &lt;&lt; *p &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    reseatByPtr(&amp;p);
+    <span class="ty">cout</span> &lt;&lt; *p &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    reseatByRef(p);
+    <span class="ty">cout</span> &lt;&lt; *p &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    *p = <span class="num">0</span>;
+    reseatByPtr(&amp;p);
+    <span class="ty">cout</span> &lt;&lt; *p &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>1
+77
+55
+77</code></pre><p>Passing a pointer <strong>by value</strong> copies the address, so changing the copy does nothing for the caller (still 1). A pointer-to-pointer or a reference-to-pointer lets the function change the caller's <code>p</code>. <code>*p = 0</code> writes into <code>reseatByRef</code>'s static; <code>reseatByPtr</code> then points <code>p</code> back at its own static, still 77.</p></div></div>
+<h2 id="7-3-pointer-arithmetic-on-an-array">7.3 Pointer arithmetic on an array</h2>
+<p>Pointers moving inside one array.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-pointer-arith&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Pointer arithmetic on an array&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int arr[] = {10, 20, 30, 40, 50};\n    int* p = arr;\n    int* q = arr + 4;\n    cout &lt;&lt; *p &lt;&lt; &#x27; &#x27; &lt;&lt; *(p + 2) &lt;&lt; &#x27; &#x27; &lt;&lt; p[3] &lt;&lt; &#x27; &#x27; &lt;&lt; *q &lt;&lt; &#x27;\\n&#x27;;\n    cout &lt;&lt; q - p &lt;&lt; &#x27;\\n&#x27;;\n    ++p;\n    *p += 5;\n    cout &lt;&lt; arr[1] &lt;&lt; &#x27; &#x27; &lt;&lt; *(q - 1) &lt;&lt; &#x27;\\n&#x27;;\n    int* r = &amp;arr[2];\n    cout &lt;&lt; (r &gt; p) &lt;&lt; &#x27; &#x27; &lt;&lt; r[-1] &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;10 30 40 50\n4\n25 40\n1 25&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Pointer arithmetic on an array</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> arr[] = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>};
+    <span class="kw">int</span>* p = arr;
+    <span class="kw">int</span>* q = arr + <span class="num">4</span>;
+    <span class="ty">cout</span> &lt;&lt; *p &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; *(p + <span class="num">2</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; p[<span class="num">3</span>] &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; *q &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; q - p &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    ++p;
+    *p += <span class="num">5</span>;
+    <span class="ty">cout</span> &lt;&lt; arr[<span class="num">1</span>] &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; *(q - <span class="num">1</span>) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">int</span>* r = &amp;arr[<span class="num">2</span>];
+    <span class="ty">cout</span> &lt;&lt; (r &gt; p) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; r[-<span class="num">1</span>] &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>10 30 40 50
+4
+25 40
+1 25</code></pre><p><code>p + 2</code> moves by 2 <strong>elements</strong>, not bytes; <code>p[3]</code> is <code>*(p + 3)</code>. Subtracting two pointers into the same array gives the number of elements between them (4). After <code>++p</code>, <code>p</code> points at <code>arr[1]</code>, which becomes 25. <code>r[-1]</code> is valid because it stays inside the array.</p></div></div><h1 id="part-8-integer-arithmetic-conversions" class="part">Part 8 — Integer Arithmetic &amp; Conversions</h1>
+<p>Division, modulo, unsigned wrap-around and integer promotion.</p>
+<h2 id="8-1-integer-division-and-modulo">8.1 Integer division and modulo</h2>
+<p>Positive and negative operands, then floating point.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-division&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Integer division and modulo&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; 7 / 2 &lt;&lt; &#x27; &#x27; &lt;&lt; -7 / 2 &lt;&lt; &#x27; &#x27; &lt;&lt; 7 % 3 &lt;&lt; &#x27; &#x27; &lt;&lt; -7 % 3 &lt;&lt; &#x27; &#x27; &lt;&lt; 7 % -3 &lt;&lt; &#x27;\\n&#x27;;\n    cout &lt;&lt; 7 / 2.0 &lt;&lt; &#x27; &#x27; &lt;&lt; static_cast&lt;double&gt;(7 / 2) &lt;&lt; &#x27; &#x27;\n         &lt;&lt; static_cast&lt;int&gt;(3.99) &lt;&lt; &#x27; &#x27; &lt;&lt; static_cast&lt;int&gt;(-3.99) &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;3 -3 1 -1 1\n3.5 3 3 -3&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Integer division and modulo</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">cout</span> &lt;&lt; <span class="num">7</span> / <span class="num">2</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; -<span class="num">7</span> / <span class="num">2</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; <span class="num">7</span> % <span class="num">3</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; -<span class="num">7</span> % <span class="num">3</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; <span class="num">7</span> % -<span class="num">3</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; <span class="num">7</span> / <span class="num">2.0</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; <span class="kw">static_cast</span>&lt;<span class="kw">double</span>&gt;(<span class="num">7</span> / <span class="num">2</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span>
+         &lt;&lt; <span class="kw">static_cast</span>&lt;<span class="kw">int</span>&gt;(<span class="num">3.99</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; <span class="kw">static_cast</span>&lt;<span class="kw">int</span>&gt;(-<span class="num">3.99</span>) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>3 -3 1 -1 1
+3.5 3 3 -3</code></pre><p>Integer division <strong>truncates toward zero</strong> (-7/2 = -3). The sign of <code>%</code> follows the left operand, so <code>-7 % 3</code> is -1 and <code>7 % -3</code> is 1. <code>7 / 2.0</code> is floating point. <code>7 / 2</code> is computed as an int (3) <strong>before</strong> the cast. Casting a double to int also truncates toward zero.</p></div></div>
+<h2 id="8-2-unsigned-wrap-around-and-mixed-comparisons">8.2 Unsigned wrap-around and mixed comparisons</h2>
+<p>Fixed-width unsigned types and a signed/unsigned comparison.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-unsigned&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Unsigned wrap-around and mixed comparisons&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;cstdint&gt;\nusing namespace std;\n\nint main() {\n    uint32_t u = 0;\n    u = u - 1;\n    cout &lt;&lt; u &lt;&lt; &#x27;\\n&#x27;;\n    int neg = -1;\n    unsigned int one = 1;\n    cout &lt;&lt; boolalpha &lt;&lt; (neg &lt; one) &lt;&lt; &#x27; &#x27; &lt;&lt; (neg &lt; static_cast&lt;int&gt;(one)) &lt;&lt; &#x27;\\n&#x27;;\n    uint32_t big = 4000000000u;\n    cout &lt;&lt; big + 300000000u &lt;&lt; &#x27;\\n&#x27;;\n    int64_t wide = static_cast&lt;int64_t&gt;(big) + 300000000;\n    cout &lt;&lt; wide &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;4294967295\nfalse true\n5032704\n4300000000&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Unsigned wrap-around and mixed comparisons</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;cstdint&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">uint32_t</span> u = <span class="num">0</span>;
+    u = u - <span class="num">1</span>;
+    <span class="ty">cout</span> &lt;&lt; u &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">int</span> neg = -<span class="num">1</span>;
+    <span class="kw">unsigned</span> <span class="kw">int</span> one = <span class="num">1</span>;
+    <span class="ty">cout</span> &lt;&lt; boolalpha &lt;&lt; (neg &lt; one) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; (neg &lt; <span class="kw">static_cast</span>&lt;<span class="kw">int</span>&gt;(one)) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">uint32_t</span> big = <span class="num">4000000000u</span>;
+    <span class="ty">cout</span> &lt;&lt; big + <span class="num">300000000u</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">int64_t</span> wide = <span class="kw">static_cast</span>&lt;<span class="ty">int64_t</span>&gt;(big) + <span class="num">300000000</span>;
+    <span class="ty">cout</span> &lt;&lt; wide &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>4294967295
+false true
+5032704
+4300000000</code></pre><p>Unsigned arithmetic wraps modulo 2^32: 0 - 1 = 4294967295. In <code>neg &lt; one</code>, <code>-1</code> is converted to <code>unsigned</code> (4294967295), so the comparison is <strong>false</strong>: a classic bug (enable <code>-Wsign-compare</code>). 4000000000 + 300000000 wraps to 4300000000 - 4294967296 = 5032704. Widening to 64 bits first gives the real sum.</p></div></div>
+<h2 id="8-3-integer-promotion-and-narrowing">8.3 Integer promotion and narrowing</h2>
+<p>Small types are promoted to <code>int</code> before arithmetic.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-promotion&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Integer promotion and narrowing&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;cstdint&gt;\nusing namespace std;\n\nint main() {\n    uint8_t a = 200, b = 100;\n    auto sum = a + b;\n    uint8_t stored = a + b;\n    cout &lt;&lt; sum &lt;&lt; &#x27; &#x27; &lt;&lt; static_cast&lt;int&gt;(stored) &lt;&lt; &#x27;\\n&#x27;;\n    char c = &#x27;7&#x27;;\n    int digit = c - &#x27;0&#x27;;\n    cout &lt;&lt; digit * 2 &lt;&lt; &#x27; &#x27; &lt;&lt; static_cast&lt;char&gt;(&#x27;0&#x27; + 9) &lt;&lt; &#x27;\\n&#x27;;\n    double d = 9.99;\n    int i = d;\n    long long big = 1LL &lt;&lt; 40;\n    cout &lt;&lt; i &lt;&lt; &#x27; &#x27; &lt;&lt; big &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;300 44\n14 9\n9 1099511627776&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Integer promotion and narrowing</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;cstdint&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">uint8_t</span> a = <span class="num">200</span>, b = <span class="num">100</span>;
+    <span class="kw">auto</span> sum = a + b;
+    <span class="ty">uint8_t</span> stored = a + b;
+    <span class="ty">cout</span> &lt;&lt; sum &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; <span class="kw">static_cast</span>&lt;<span class="kw">int</span>&gt;(stored) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">char</span> c = <span class="str">&#x27;7&#x27;</span>;
+    <span class="kw">int</span> digit = c - <span class="str">&#x27;0&#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; digit * <span class="num">2</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; <span class="kw">static_cast</span>&lt;<span class="kw">char</span>&gt;(<span class="str">&#x27;0&#x27;</span> + <span class="num">9</span>) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">double</span> d = <span class="num">9.99</span>;
+    <span class="kw">int</span> i = d;
+    <span class="kw">long</span> <span class="kw">long</span> big = <span class="num">1LL</span> &lt;&lt; <span class="num">40</span>;
+    <span class="ty">cout</span> &lt;&lt; i &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; big &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>300 44
+14 9
+9 1099511627776</code></pre><p><code>a + b</code> promotes both <code>uint8_t</code> values to <code>int</code>, so <code>sum</code> is an <code>int</code> holding 300. Storing 300 in a <code>uint8_t</code> keeps it modulo 256 = 44 (we cast to <code>int</code> to print a number instead of a character). Digit characters are contiguous, so <code>c - &#x27;0&#x27;</code> turns '7' into 7. <code>int i = d;</code> truncates 9.99 to 9. <code>1LL &lt;&lt; 40</code> needs a 64-bit left operand.</p></div></div>
+<h1 id="part-9-lambdas-captures" class="part">Part 9 — Lambdas &amp; Captures</h1>
+<p>When is a captured value copied, and what state does a lambda keep?</p>
+<h2 id="9-1-capture-by-value-happens-at-creation">9.1 Capture by value happens at creation</h2>
+<p>Two lambdas capture <code>x</code>, then <code>x</code> changes.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-capture-time&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Capture by value happens at creation&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int x = 1;\n    auto byVal = [x] { return x; };\n    auto byRef = [&amp;x] { return x; };\n    x = 10;\n    cout &lt;&lt; byVal() &lt;&lt; &#x27; &#x27; &lt;&lt; byRef() &lt;&lt; &#x27;\\n&#x27;;\n    auto all = [=] { return x * 2; };\n    x = 20;\n    cout &lt;&lt; all() &lt;&lt; &#x27; &#x27; &lt;&lt; x &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;1 10\n20 20&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Capture by value happens at creation</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> x = <span class="num">1</span>;
+    <span class="kw">auto</span> byVal = [x] { <span class="kw">return</span> x; };
+    <span class="kw">auto</span> byRef = [&amp;x] { <span class="kw">return</span> x; };
+    x = <span class="num">10</span>;
+    <span class="ty">cout</span> &lt;&lt; byVal() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; byRef() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">auto</span> all = [=] { <span class="kw">return</span> x * <span class="num">2</span>; };
+    x = <span class="num">20</span>;
+    <span class="ty">cout</span> &lt;&lt; all() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; x &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>1 10
+20 20</code></pre><p>A by-value capture copies the variable <strong>when the lambda is created</strong> (x was 1). A by-reference capture reads the current value at call time (10). <code>all</code> copied x when it was 10, so it returns 20 even after x becomes 20.</p></div></div>
+<h2 id="9-2-mutable-lambdas-keep-their-own-copy">9.2 mutable lambdas keep their own copy</h2>
+<p>A counter lambda, and a copy of it.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-mutable-lambda&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;mutable lambdas keep their own copy&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int count = 0;\n    auto counter = [count]() mutable { return ++count; };\n    cout &lt;&lt; counter() &lt;&lt; &#x27; &#x27; &lt;&lt; counter() &lt;&lt; &#x27;\\n&#x27;;\n    auto copy = counter;\n    cout &lt;&lt; copy() &lt;&lt; &#x27; &#x27; &lt;&lt; counter() &lt;&lt; &#x27; &#x27; &lt;&lt; count &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;1 2\n3 3 0&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">mutable lambdas keep their own copy</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="kw">int</span> count = <span class="num">0</span>;
+    <span class="kw">auto</span> counter = [count]() <span class="kw">mutable</span> { <span class="kw">return</span> ++count; };
+    <span class="ty">cout</span> &lt;&lt; counter() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; counter() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">auto</span> copy = counter;
+    <span class="ty">cout</span> &lt;&lt; copy() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; counter() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; count &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>1 2
+3 3 0</code></pre><p><code>mutable</code> lets the lambda change <strong>its own copy</strong> of <code>count</code>; the outer <code>count</code> stays 0. Copying the lambda copies its state (2), so <code>copy</code> and <code>counter</code> continue independently from 2. (Since C++17 the operands of <code>&lt;&lt;</code> are evaluated left to right.)</p></div></div>
+<h2 id="9-3-init-captures-and-std-function">9.3 Init-captures and std::function</h2>
+<p>Lambdas stored in a vector and a lambda that owns a <code>unique_ptr</code>.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-init-capture&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Init-captures and std::function&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;vector&gt;\n#include &lt;functional&gt;\n#include &lt;memory&gt;\nusing namespace std;\n\nint main() {\n    vector&lt;function&lt;int()&gt;&gt; fs;\n    for (int i = 1; i &lt;= 3; ++i) fs.push_back([i] { return i * i; });\n    for (auto&amp; f : fs) cout &lt;&lt; f() &lt;&lt; &#x27; &#x27;;\n    cout &lt;&lt; &#x27;\\n&#x27;;\n    auto p = make_unique&lt;int&gt;(5);\n    auto owner = [q = std::move(p)] { return *q + 1; };\n    cout &lt;&lt; owner() &lt;&lt; &#x27; &#x27; &lt;&lt; boolalpha &lt;&lt; (p == nullptr) &lt;&lt; &#x27;\\n&#x27;;\n    int total = 0;\n    auto add = [&amp;total](int v) { total += v; };\n    for (int v : {4, 5, 6}) add(v);\n    cout &lt;&lt; total &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;1 4 9\n6 true\n15&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Init-captures and std::function</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;vector&gt;</span>
+<span class="pre">#include &lt;functional&gt;</span>
+<span class="pre">#include &lt;memory&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">vector</span>&lt;<span class="ty">function</span>&lt;<span class="kw">int</span>()&gt;&gt; fs;
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt;= <span class="num">3</span>; ++i) fs.push_back([i] { <span class="kw">return</span> i * i; });
+    <span class="kw">for</span> (<span class="kw">auto</span>&amp; f : fs) <span class="ty">cout</span> &lt;&lt; f() &lt;&lt; <span class="str">&#x27; &#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">auto</span> p = make_unique&lt;<span class="kw">int</span>&gt;(<span class="num">5</span>);
+    <span class="kw">auto</span> owner = [q = <span class="ty">std</span>::move(p)] { <span class="kw">return</span> *q + <span class="num">1</span>; };
+    <span class="ty">cout</span> &lt;&lt; owner() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; boolalpha &lt;&lt; (p == <span class="kw">nullptr</span>) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">int</span> total = <span class="num">0</span>;
+    <span class="kw">auto</span> add = [&amp;total](<span class="kw">int</span> v) { total += v; };
+    <span class="kw">for</span> (<span class="kw">int</span> v : {<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>}) add(v);
+    <span class="ty">cout</span> &lt;&lt; total &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>1 4 9
+6 true
+15</code></pre><p>Each lambda captured its own copy of <code>i</code>. The init-capture <code>q = std::move(p)</code> moves the <code>unique_ptr</code> into the lambda, leaving <code>p</code> empty. <code>add</code> captures <code>total</code> by reference and adds 4 + 5 + 6.</p></div></div>
+<h1 id="part-10-templates-overload-resolution" class="part">Part 10 — Templates &amp; Overload Resolution</h1>
+<p>Exact match, promotion, conversion, templates and specializations.</p>
+<h2 id="10-1-picking-the-best-overload">10.1 Picking the best overload</h2>
+<p>Five overloads and seven calls.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-overloads&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Picking the best overload&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\n\nvoid f(int) { cout &lt;&lt; \&quot;int\\n\&quot;; }\nvoid f(long) { cout &lt;&lt; \&quot;long\\n\&quot;; }\nvoid f(double) { cout &lt;&lt; \&quot;double\\n\&quot;; }\nvoid f(const char*) { cout &lt;&lt; \&quot;const char*\\n\&quot;; }\nvoid f(string) { cout &lt;&lt; \&quot;string\\n\&quot;; }\n\nint main() {\n    f(5);\n    f(5L);\n    f(5.0f);\n    f(&#x27;a&#x27;);\n    f(\&quot;hi\&quot;);\n    f(string(\&quot;hi\&quot;));\n    short s = 3;\n    f(s);\n}\n&quot;, &quot;expected&quot;: &quot;int\nlong\ndouble\nint\nconst char*\nstring\nint&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Picking the best overload</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;string&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">void</span> f(<span class="kw">int</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;int\n&quot;</span>; }
+<span class="kw">void</span> f(<span class="kw">long</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;long\n&quot;</span>; }
+<span class="kw">void</span> f(<span class="kw">double</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;double\n&quot;</span>; }
+<span class="kw">void</span> f(<span class="kw">const</span> <span class="kw">char</span>*) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;const char*\n&quot;</span>; }
+<span class="kw">void</span> f(<span class="ty">string</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;string\n&quot;</span>; }
+
+<span class="kw">int</span> main() {
+    f(<span class="num">5</span>);
+    f(<span class="num">5L</span>);
+    f(<span class="num">5.0f</span>);
+    f(<span class="str">&#x27;a&#x27;</span>);
+    f(<span class="str">&quot;hi&quot;</span>);
+    f(<span class="ty">string</span>(<span class="str">&quot;hi&quot;</span>));
+    <span class="kw">short</span> s = <span class="num">3</span>;
+    f(s);
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>int
+long
+double
+int
+const char*
+string
+int</code></pre><p><code>5</code> and <code>5L</code> are exact matches. <code>float</code> → <code>double</code> and <code>char</code>/<code>short</code> → <code>int</code> are <strong>promotions</strong>, which beat other conversions. A string literal converts to <code>const char*</code> by a standard conversion, which beats the user-defined conversion to <code>std::string</code>.</p></div></div>
+<h2 id="10-2-template-specialization-or-plain-function">10.2 Template, specialization or plain function</h2>
+<p>A function template, an explicit specialization and a non-template overload.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-template-vs-nontemplate&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Template, specialization or plain function&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\ntemplate &lt;typename T&gt;\nvoid show(T) { cout &lt;&lt; \&quot;template\\n\&quot;; }\n\ntemplate &lt;&gt;\nvoid show&lt;double&gt;(double) { cout &lt;&lt; \&quot;specialization double\\n\&quot;; }\n\nvoid show(int) { cout &lt;&lt; \&quot;non-template int\\n\&quot;; }\n\nint main() {\n    show(1);\n    show(2.5);\n    show(&#x27;c&#x27;);\n    show&lt;int&gt;(3);\n    show(1L);\n}\n&quot;, &quot;expected&quot;: &quot;non-template int\nspecialization double\ntemplate\ntemplate\ntemplate&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Template, specialization or plain function</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span> T&gt;
+<span class="kw">void</span> show(T) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;template\n&quot;</span>; }
+
+<span class="kw">template</span> &lt;&gt;
+<span class="kw">void</span> show&lt;<span class="kw">double</span>&gt;(<span class="kw">double</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;specialization double\n&quot;</span>; }
+
+<span class="kw">void</span> show(<span class="kw">int</span>) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;non-template int\n&quot;</span>; }
+
+<span class="kw">int</span> main() {
+    show(<span class="num">1</span>);
+    show(<span class="num">2.5</span>);
+    show(<span class="str">&#x27;c&#x27;</span>);
+    show&lt;<span class="kw">int</span>&gt;(<span class="num">3</span>);
+    show(<span class="num">1L</span>);
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>non-template int
+specialization double
+template
+template
+template</code></pre><p>When a template and a non-template are equally good, the <strong>non-template</strong> wins (<code>show(1)</code>). For <code>2.5</code>, the template deduces <code>double</code> (exact match) and the explicit specialization supplies the body. For <code>&#x27;c&#x27;</code> the template's exact <code>char</code> match beats promotion to <code>int</code>. <code>show&lt;int&gt;</code> explicitly asks for the template, and <code>1L</code> deduces <code>long</code>.</p></div></div>
+<h2 id="10-3-variadic-templates-and-fold-expressions">10.3 Variadic templates and fold expressions</h2>
+<p>Sum, count and print any number of arguments.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-variadic&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Variadic templates and fold expressions&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\ntemplate &lt;typename... Ts&gt;\nauto sum(Ts... xs) { return (xs + ... + 0); }\n\ntemplate &lt;typename... Ts&gt;\nvoid count(Ts...) { cout &lt;&lt; sizeof...(Ts) &lt;&lt; &#x27;\\n&#x27;; }\n\ntemplate &lt;typename... Ts&gt;\nvoid print(const Ts&amp;... xs) { ((cout &lt;&lt; xs &lt;&lt; &#x27; &#x27;), ...); cout &lt;&lt; &#x27;\\n&#x27;; }\n\nint main() {\n    cout &lt;&lt; sum(1, 2, 3, 4) &lt;&lt; &#x27; &#x27; &lt;&lt; sum() &lt;&lt; &#x27;\\n&#x27;;\n    count(1, &#x27;a&#x27;, 2.5, \&quot;x\&quot;);\n    count();\n    print(1, \&quot;two\&quot;, 3.5, &#x27;c&#x27;);\n}\n&quot;, &quot;expected&quot;: &quot;10 0\n4\n0\n1 two 3.5 c&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Variadic templates and fold expressions</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span>... Ts&gt;
+<span class="kw">auto</span> sum(Ts... xs) { <span class="kw">return</span> (xs + ... + <span class="num">0</span>); }
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span>... Ts&gt;
+<span class="kw">void</span> count(Ts...) { <span class="ty">cout</span> &lt;&lt; <span class="kw">sizeof</span>...(Ts) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+
+<span class="kw">template</span> &lt;<span class="kw">typename</span>... Ts&gt;
+<span class="kw">void</span> print(<span class="kw">const</span> Ts&amp;... xs) { ((<span class="ty">cout</span> &lt;&lt; xs &lt;&lt; <span class="str">&#x27; &#x27;</span>), ...); <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+
+<span class="kw">int</span> main() {
+    <span class="ty">cout</span> &lt;&lt; sum(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; sum() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    count(<span class="num">1</span>, <span class="str">&#x27;a&#x27;</span>, <span class="num">2.5</span>, <span class="str">&quot;x&quot;</span>);
+    count();
+    print(<span class="num">1</span>, <span class="str">&quot;two&quot;</span>, <span class="num">3.5</span>, <span class="str">&#x27;c&#x27;</span>);
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>10 0
+4
+0
+1 two 3.5 c</code></pre><p><code>(xs + ... + 0)</code> is a binary fold with initial value 0, so an empty pack gives 0. <code>sizeof...(Ts)</code> counts the arguments. The comma fold prints each argument in order.</p></div></div><h1 id="part-11-exceptions-stack-unwinding" class="part">Part 11 — Exceptions &amp; Stack Unwinding</h1>
+<p>What runs, in what order, when an exception travels up the stack.</p>
+<h2 id="11-1-destructors-during-stack-unwinding">11.1 Destructors during stack unwinding</h2>
+<p>An exception thrown two calls deep.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-unwinding&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Destructors during stack unwinding&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;stdexcept&gt;\nusing namespace std;\n\nstruct Guard {\n    const char* n;\n    explicit Guard(const char* s) : n(s) { cout &lt;&lt; \&quot;enter \&quot; &lt;&lt; n &lt;&lt; &#x27;\\n&#x27;; }\n    ~Guard() { cout &lt;&lt; \&quot;leave \&quot; &lt;&lt; n &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nvoid inner() {\n    Guard g(\&quot;inner\&quot;);\n    throw runtime_error(\&quot;boom\&quot;);\n}\n\nvoid outer() {\n    Guard g(\&quot;outer\&quot;);\n    inner();\n}\n\nint main() {\n    try {\n        Guard g(\&quot;try\&quot;);\n        outer();\n    } catch (const logic_error&amp; e) {\n        cout &lt;&lt; \&quot;logic: \&quot; &lt;&lt; e.what() &lt;&lt; &#x27;\\n&#x27;;\n    } catch (const exception&amp; e) {\n        cout &lt;&lt; \&quot;caught: \&quot; &lt;&lt; e.what() &lt;&lt; &#x27;\\n&#x27;;\n    }\n    cout &lt;&lt; \&quot;after\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;enter try\nenter outer\nenter inner\nleave inner\nleave outer\nleave try\ncaught: boom\nafter&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Destructors during stack unwinding</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;stdexcept&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Guard {
+    <span class="kw">const</span> <span class="kw">char</span>* n;
+    <span class="kw">explicit</span> Guard(<span class="kw">const</span> <span class="kw">char</span>* s) : n(s) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;enter &quot;</span> &lt;&lt; n &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Guard() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;leave &quot;</span> &lt;&lt; n &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="kw">void</span> inner() {
+    Guard g(<span class="str">&quot;inner&quot;</span>);
+    <span class="kw">throw</span> runtime_error(<span class="str">&quot;boom&quot;</span>);
+}
+
+<span class="kw">void</span> outer() {
+    Guard g(<span class="str">&quot;outer&quot;</span>);
+    inner();
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">try</span> {
+        Guard g(<span class="str">&quot;try&quot;</span>);
+        outer();
+    } <span class="kw">catch</span> (<span class="kw">const</span> logic_error&amp; e) {
+        <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;logic: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    } <span class="kw">catch</span> (<span class="kw">const</span> exception&amp; e) {
+        <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;caught: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    }
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;after\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>enter try
+enter outer
+enter inner
+leave inner
+leave outer
+leave try
+caught: boom
+after</code></pre><p>When the exception leaves each scope, the local objects of that scope are destroyed (<strong>stack unwinding</strong>), innermost first. The handlers are tried in order: <code>runtime_error</code> is not a <code>logic_error</code>, so the <code>exception</code> handler catches it. All guards are gone <strong>before</strong> the handler body runs.</p></div></div>
+<h2 id="11-2-catch-by-value-slices-rethrow-keeps-the-type">11.2 Catch by value slices, rethrow keeps the type</h2>
+<p>A <code>Derived</code> exception rethrown and caught two different ways.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-catch-by-value&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;Catch by value slices, rethrow keeps the type&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\nusing namespace std;\n\nstruct Base {\n    virtual const char* name() const { return \&quot;Base\&quot;; }\n    virtual ~Base() = default;\n};\nstruct Derived : Base {\n    const char* name() const override { return \&quot;Derived\&quot;; }\n};\n\nvoid level2() { throw Derived(); }\n\nvoid level1() {\n    try {\n        level2();\n    } catch (Base&amp; e) {\n        cout &lt;&lt; \&quot;level1 caught \&quot; &lt;&lt; e.name() &lt;&lt; \&quot;, rethrowing\\n\&quot;;\n        throw;\n    }\n}\n\nint main() {\n    try { level1(); } catch (Base e) { cout &lt;&lt; \&quot;main by value: \&quot; &lt;&lt; e.name() &lt;&lt; &#x27;\\n&#x27;; }\n    try { level1(); } catch (const Base&amp; e) { cout &lt;&lt; \&quot;main by ref: \&quot; &lt;&lt; e.name() &lt;&lt; &#x27;\\n&#x27;; }\n}\n&quot;, &quot;expected&quot;: &quot;level1 caught Derived, rethrowing\nmain by value: Base\nlevel1 caught Derived, rethrowing\nmain by ref: Derived&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">Catch by value slices, rethrow keeps the type</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Base {
+    <span class="kw">virtual</span> <span class="kw">const</span> <span class="kw">char</span>* name() <span class="kw">const</span> { <span class="kw">return</span> <span class="str">&quot;Base&quot;</span>; }
+    <span class="kw">virtual</span> ~Base() = <span class="kw">default</span>;
+};
+<span class="kw">struct</span> Derived : Base {
+    <span class="kw">const</span> <span class="kw">char</span>* name() <span class="kw">const</span> <span class="kw">override</span> { <span class="kw">return</span> <span class="str">&quot;Derived&quot;</span>; }
+};
+
+<span class="kw">void</span> level2() { <span class="kw">throw</span> Derived(); }
+
+<span class="kw">void</span> level1() {
+    <span class="kw">try</span> {
+        level2();
+    } <span class="kw">catch</span> (Base&amp; e) {
+        <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;level1 caught &quot;</span> &lt;&lt; e.name() &lt;&lt; <span class="str">&quot;, rethrowing\n&quot;</span>;
+        <span class="kw">throw</span>;
+    }
+}
+
+<span class="kw">int</span> main() {
+    <span class="kw">try</span> { level1(); } <span class="kw">catch</span> (Base e) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;main by value: &quot;</span> &lt;&lt; e.name() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    <span class="kw">try</span> { level1(); } <span class="kw">catch</span> (<span class="kw">const</span> Base&amp; e) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;main by ref: &quot;</span> &lt;&lt; e.name() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>level1 caught Derived, rethrowing
+main by value: Base
+level1 caught Derived, rethrowing
+main by ref: Derived</code></pre><p><code>throw;</code> rethrows the <strong>original</strong> exception object (still a <code>Derived</code>). Catching <strong>by value</strong> copies only the <code>Base</code> part (slicing), so <code>name()</code> says Base. Catching by reference keeps the dynamic type. Rule: throw by value, catch by <code>const&amp;</code>.</p></div></div>
+<h2 id="11-3-an-exception-from-a-constructor">11.3 An exception from a constructor</h2>
+<p>The constructor body throws after both members are built.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-ctor-throws&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;An exception from a constructor&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;stdexcept&gt;\nusing namespace std;\n\nstruct Part {\n    const char* n;\n    explicit Part(const char* s) : n(s) { cout &lt;&lt; \&quot;+\&quot; &lt;&lt; n &lt;&lt; &#x27;\\n&#x27;; }\n    ~Part() { cout &lt;&lt; \&quot;-\&quot; &lt;&lt; n &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nstruct Machine {\n    Part a{\&quot;engine\&quot;};\n    Part b{\&quot;wheels\&quot;};\n    Machine() { cout &lt;&lt; \&quot;Machine body\\n\&quot;; throw runtime_error(\&quot;assembly failed\&quot;); }\n    ~Machine() { cout &lt;&lt; \&quot;~Machine\\n\&quot;; }\n};\n\nint main() {\n    try {\n        Machine m;\n        cout &lt;&lt; \&quot;never\\n\&quot;;\n    } catch (const exception&amp; e) {\n        cout &lt;&lt; \&quot;error: \&quot; &lt;&lt; e.what() &lt;&lt; &#x27;\\n&#x27;;\n    }\n}\n&quot;, &quot;expected&quot;: &quot;+engine\n+wheels\nMachine body\n-wheels\n-engine\nerror: assembly failed&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">An exception from a constructor</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;stdexcept&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Part {
+    <span class="kw">const</span> <span class="kw">char</span>* n;
+    <span class="kw">explicit</span> Part(<span class="kw">const</span> <span class="kw">char</span>* s) : n(s) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;+&quot;</span> &lt;&lt; n &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Part() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;-&quot;</span> &lt;&lt; n &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="kw">struct</span> Machine {
+    Part a{<span class="str">&quot;engine&quot;</span>};
+    Part b{<span class="str">&quot;wheels&quot;</span>};
+    Machine() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;Machine body\n&quot;</span>; <span class="kw">throw</span> runtime_error(<span class="str">&quot;assembly failed&quot;</span>); }
+    ~Machine() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;~Machine\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    <span class="kw">try</span> {
+        Machine m;
+        <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;never\n&quot;</span>;
+    } <span class="kw">catch</span> (<span class="kw">const</span> exception&amp; e) {
+        <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;error: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    }
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>+engine
++wheels
+Machine body
+-wheels
+-engine
+error: assembly failed</code></pre><p>If a constructor throws, the object never existed, so <strong>its destructor does not run</strong>. The members that were already fully constructed are destroyed in reverse order. This is why owning resources through RAII members is exception-safe.</p></div></div>
+<h1 id="part-12-smart-pointers-use-count" class="part">Part 12 — Smart Pointers &amp; use_count</h1>
+<p>Ownership counts and the exact moment a resource is released.</p>
+<h2 id="12-1-shared-ptr-reference-counting">12.1 shared_ptr reference counting</h2>
+<p>Copies, a block scope and a move.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-shared-count&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;shared_ptr reference counting&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;memory&gt;\n#include &lt;utility&gt;\nusing namespace std;\n\nstruct Res {\n    Res() { cout &lt;&lt; \&quot;acquire\\n\&quot;; }\n    ~Res() { cout &lt;&lt; \&quot;release\\n\&quot;; }\n};\n\nint main() {\n    auto a = make_shared&lt;Res&gt;();\n    cout &lt;&lt; a.use_count() &lt;&lt; &#x27;\\n&#x27;;\n    {\n        auto b = a;\n        shared_ptr&lt;Res&gt; c(a);\n        cout &lt;&lt; a.use_count() &lt;&lt; &#x27;\\n&#x27;;\n    }\n    cout &lt;&lt; a.use_count() &lt;&lt; &#x27;\\n&#x27;;\n    auto d = std::move(a);\n    cout &lt;&lt; boolalpha &lt;&lt; (a == nullptr) &lt;&lt; &#x27; &#x27; &lt;&lt; d.use_count() &lt;&lt; &#x27;\\n&#x27;;\n    d.reset();\n    cout &lt;&lt; \&quot;end\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;acquire\n1\n3\n1\ntrue 1\nrelease\nend&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">shared_ptr reference counting</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;memory&gt;</span>
+<span class="pre">#include &lt;utility&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Res {
+    Res() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;acquire\n&quot;</span>; }
+    ~Res() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;release\n&quot;</span>; }
+};
+
+<span class="kw">int</span> main() {
+    <span class="kw">auto</span> a = make_shared&lt;Res&gt;();
+    <span class="ty">cout</span> &lt;&lt; a.use_count() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    {
+        <span class="kw">auto</span> b = a;
+        <span class="ty">shared_ptr</span>&lt;Res&gt; c(a);
+        <span class="ty">cout</span> &lt;&lt; a.use_count() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    }
+    <span class="ty">cout</span> &lt;&lt; a.use_count() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">auto</span> d = <span class="ty">std</span>::move(a);
+    <span class="ty">cout</span> &lt;&lt; boolalpha &lt;&lt; (a == <span class="kw">nullptr</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; d.use_count() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    d.reset();
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;end\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>acquire
+1
+3
+1
+true 1
+release
+end</code></pre><p>Every copy adds one owner; leaving the block removes <code>b</code> and <code>c</code>. <strong>Moving</strong> transfers ownership without changing the count and leaves <code>a</code> empty. <code>d.reset()</code> drops the last owner, so the object is released right there, before <code>end</code>.</p></div></div>
+<h2 id="12-2-weak-ptr-observes-without-owning">12.2 weak_ptr observes without owning</h2>
+<p>A <code>weak_ptr</code> that outlives its <code>shared_ptr</code>.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-weak-ptr&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;weak_ptr observes without owning&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;memory&gt;\nusing namespace std;\n\nint main() {\n    weak_ptr&lt;int&gt; w;\n    {\n        auto s = make_shared&lt;int&gt;(42);\n        w = s;\n        cout &lt;&lt; w.use_count() &lt;&lt; &#x27; &#x27; &lt;&lt; boolalpha &lt;&lt; w.expired() &lt;&lt; &#x27;\\n&#x27;;\n        if (auto locked = w.lock()) {\n            cout &lt;&lt; \&quot;value \&quot; &lt;&lt; *locked &lt;&lt; \&quot;, count \&quot; &lt;&lt; locked.use_count() &lt;&lt; &#x27;\\n&#x27;;\n        }\n    }\n    cout &lt;&lt; w.use_count() &lt;&lt; &#x27; &#x27; &lt;&lt; w.expired() &lt;&lt; &#x27;\\n&#x27;;\n    cout &lt;&lt; (w.lock() == nullptr) &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;1 false\nvalue 42, count 2\n0 true\ntrue&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">weak_ptr observes without owning</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;memory&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">weak_ptr</span>&lt;<span class="kw">int</span>&gt; w;
+    {
+        <span class="kw">auto</span> s = make_shared&lt;<span class="kw">int</span>&gt;(<span class="num">42</span>);
+        w = s;
+        <span class="ty">cout</span> &lt;&lt; w.use_count() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; boolalpha &lt;&lt; w.expired() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+        <span class="kw">if</span> (<span class="kw">auto</span> locked = w.lock()) {
+            <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;value &quot;</span> &lt;&lt; *locked &lt;&lt; <span class="str">&quot;, count &quot;</span> &lt;&lt; locked.use_count() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+        }
+    }
+    <span class="ty">cout</span> &lt;&lt; w.use_count() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; w.expired() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; (w.lock() == <span class="kw">nullptr</span>) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>1 false
+value 42, count 2
+0 true
+true</code></pre><p>A <code>weak_ptr</code> does not add to the strong count (still 1). <code>lock()</code> creates a temporary <code>shared_ptr</code> (count 2 while it lives). When <code>s</code> goes away the object is destroyed; the <code>weak_ptr</code> is then <strong>expired</strong> and <code>lock()</code> returns an empty pointer. <code>boolalpha</code> stays on for later output.</p></div></div>
+<h2 id="12-3-unique-ptr-move-reset-and-release">12.3 unique_ptr: move, reset and release</h2>
+<p>Ownership moves around and is finally handed back as a raw pointer.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-unique-ptr&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;unique_ptr: move, reset and release&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;memory&gt;\n#include &lt;utility&gt;\nusing namespace std;\n\nstruct Res {\n    int id;\n    explicit Res(int i) : id(i) { cout &lt;&lt; \&quot;make \&quot; &lt;&lt; id &lt;&lt; &#x27;\\n&#x27;; }\n    ~Res() { cout &lt;&lt; \&quot;free \&quot; &lt;&lt; id &lt;&lt; &#x27;\\n&#x27;; }\n};\n\nunique_ptr&lt;Res&gt; make(int i) { return make_unique&lt;Res&gt;(i); }\n\nint main() {\n    auto a = make(1);\n    auto b = std::move(a);\n    cout &lt;&lt; boolalpha &lt;&lt; (a == nullptr) &lt;&lt; &#x27; &#x27; &lt;&lt; b-&gt;id &lt;&lt; &#x27;\\n&#x27;;\n    b.reset(new Res(2));\n    cout &lt;&lt; \&quot;after reset\\n\&quot;;\n    Res* raw = b.release();\n    cout &lt;&lt; \&quot;released \&quot; &lt;&lt; raw-&gt;id &lt;&lt; &#x27;\\n&#x27;;\n    delete raw;\n    auto c = make(3);\n    cout &lt;&lt; \&quot;end\\n\&quot;;\n}\n&quot;, &quot;expected&quot;: &quot;make 1\ntrue 1\nmake 2\nfree 1\nafter reset\nreleased 2\nfree 2\nmake 3\nend\nfree 3&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">unique_ptr: move, reset and release</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;memory&gt;</span>
+<span class="pre">#include &lt;utility&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">struct</span> Res {
+    <span class="kw">int</span> id;
+    <span class="kw">explicit</span> Res(<span class="kw">int</span> i) : id(i) { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;make &quot;</span> &lt;&lt; id &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+    ~Res() { <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;free &quot;</span> &lt;&lt; id &lt;&lt; <span class="str">&#x27;\n&#x27;</span>; }
+};
+
+<span class="ty">unique_ptr</span>&lt;Res&gt; make(<span class="kw">int</span> i) { <span class="kw">return</span> make_unique&lt;Res&gt;(i); }
+
+<span class="kw">int</span> main() {
+    <span class="kw">auto</span> a = make(<span class="num">1</span>);
+    <span class="kw">auto</span> b = <span class="ty">std</span>::move(a);
+    <span class="ty">cout</span> &lt;&lt; boolalpha &lt;&lt; (a == <span class="kw">nullptr</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; b-&gt;id &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    b.reset(<span class="kw">new</span> Res(<span class="num">2</span>));
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;after reset\n&quot;</span>;
+    Res* raw = b.release();
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;released &quot;</span> &lt;&lt; raw-&gt;id &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">delete</span> raw;
+    <span class="kw">auto</span> c = make(<span class="num">3</span>);
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&quot;end\n&quot;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>make 1
+true 1
+make 2
+free 1
+after reset
+released 2
+free 2
+make 3
+end
+free 3</code></pre><p>Moving a <code>unique_ptr</code> transfers ownership and leaves the source empty. In <code>b.reset(new Res(2))</code> the argument is created <strong>first</strong>, then the old object is freed. <code>release()</code> gives up ownership without deleting, so we must <code>delete raw</code> ourselves. <code>c</code> is freed automatically at the end of <code>main</code>.</p></div></div>
+<h1 id="part-13-containers-iterators" class="part">Part 13 — Containers &amp; Iterators</h1>
+<p>Ordered containers, operator[] side effects and the erase-remove idiom.</p>
+<h2 id="13-1-std-map-ordering-and-operator">13.1 std::map ordering and operator[]</h2>
+<p>Reading a missing key with <code>[]</code>.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-map&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;std::map ordering and operator[]&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;map&gt;\n#include &lt;string&gt;\nusing namespace std;\n\nint main() {\n    map&lt;string, int&gt; m{{\&quot;pear\&quot;, 3}, {\&quot;apple\&quot;, 1}};\n    m[\&quot;banana\&quot;] = 2;\n    int x = m[\&quot;cherry\&quot;];\n    cout &lt;&lt; m.size() &lt;&lt; &#x27; &#x27; &lt;&lt; x &lt;&lt; &#x27;\\n&#x27;;\n    for (const auto&amp; [k, v] : m) cout &lt;&lt; k &lt;&lt; &#x27;=&#x27; &lt;&lt; v &lt;&lt; &#x27; &#x27;;\n    cout &lt;&lt; &#x27;\\n&#x27;;\n    cout &lt;&lt; m.count(\&quot;grape\&quot;) &lt;&lt; &#x27; &#x27; &lt;&lt; m.size() &lt;&lt; &#x27;\\n&#x27;;\n    auto it = m.find(\&quot;apple\&quot;);\n    cout &lt;&lt; (it != m.end() ? it-&gt;second : -1) &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;4 0\napple=1 banana=2 cherry=0 pear=3\n0 4\n1&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">std::map ordering and operator[]</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;map&gt;</span>
+<span class="pre">#include &lt;string&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">map</span>&lt;<span class="ty">string</span>, <span class="kw">int</span>&gt; m{{<span class="str">&quot;pear&quot;</span>, <span class="num">3</span>}, {<span class="str">&quot;apple&quot;</span>, <span class="num">1</span>}};
+    m[<span class="str">&quot;banana&quot;</span>] = <span class="num">2</span>;
+    <span class="kw">int</span> x = m[<span class="str">&quot;cherry&quot;</span>];
+    <span class="ty">cout</span> &lt;&lt; m.size() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; x &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">for</span> (<span class="kw">const</span> <span class="kw">auto</span>&amp; [k, v] : m) <span class="ty">cout</span> &lt;&lt; k &lt;&lt; <span class="str">&#x27;=&#x27;</span> &lt;&lt; v &lt;&lt; <span class="str">&#x27; &#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; m.count(<span class="str">&quot;grape&quot;</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; m.size() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="kw">auto</span> it = m.find(<span class="str">&quot;apple&quot;</span>);
+    <span class="ty">cout</span> &lt;&lt; (it != m.end() ? it-&gt;second : -<span class="num">1</span>) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>4 0
+apple=1 banana=2 cherry=0 pear=3
+0 4
+1</code></pre><p><code>m[&quot;cherry&quot;]</code> <strong>inserts</strong> a value-initialized element (0) when the key is missing, so the size becomes 4. A <code>std::map</code> iterates in sorted key order. <code>count()</code> and <code>find()</code> never insert.</p></div></div>
+<h2 id="13-2-remove-does-not-erase">13.2 remove does not erase</h2>
+<p>Removing all 2s, then all odd numbers.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-erase-remove&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;remove does not erase&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;vector&gt;\n#include &lt;algorithm&gt;\nusing namespace std;\n\nint main() {\n    vector&lt;int&gt; v{1, 2, 3, 2, 4, 2, 5};\n    auto newEnd = remove(v.begin(), v.end(), 2);\n    cout &lt;&lt; v.size() &lt;&lt; &#x27; &#x27; &lt;&lt; (newEnd - v.begin()) &lt;&lt; &#x27;\\n&#x27;;\n    v.erase(newEnd, v.end());\n    for (int x : v) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;\n    cout &lt;&lt; &#x27;\\n&#x27;;\n    erase_if(v, [](int x) { return x % 2 == 1; });\n    for (int x : v) cout &lt;&lt; x &lt;&lt; &#x27; &#x27;;\n    cout &lt;&lt; v.size() &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;7 4\n1 3 4 5\n4 1&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">remove does not erase</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;vector&gt;</span>
+<span class="pre">#include &lt;algorithm&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">vector</span>&lt;<span class="kw">int</span>&gt; v{<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">2</span>, <span class="num">5</span>};
+    <span class="kw">auto</span> newEnd = remove(v.begin(), v.end(), <span class="num">2</span>);
+    <span class="ty">cout</span> &lt;&lt; v.size() &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; (newEnd - v.begin()) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    v.erase(newEnd, v.end());
+    <span class="kw">for</span> (<span class="kw">int</span> x : v) <span class="ty">cout</span> &lt;&lt; x &lt;&lt; <span class="str">&#x27; &#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    erase_if(v, [](<span class="kw">int</span> x) { <span class="kw">return</span> x % <span class="num">2</span> == <span class="num">1</span>; });
+    <span class="kw">for</span> (<span class="kw">int</span> x : v) <span class="ty">cout</span> &lt;&lt; x &lt;&lt; <span class="str">&#x27; &#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; v.size() &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>7 4
+1 3 4 5
+4 1</code></pre><p><code>std::remove</code> only shifts the kept elements to the front and returns the new logical end; the vector still has 7 elements. <code>erase(newEnd, end())</code> really removes them. C++20 <code>std::erase_if</code> does both steps in one call.</p></div></div>
+<h2 id="13-3-std-set-lower-bound-and-sorted-strings">13.3 std::set, lower_bound and sorted strings</h2>
+<p>Duplicates in a set and binary-search helpers.</p>
+<div class="exercise" data-ex="{&quot;id&quot;: &quot;pred-set&quot;, &quot;type&quot;: &quot;predict&quot;, &quot;title&quot;: &quot;std::set, lower_bound and sorted strings&quot;, &quot;starter&quot;: null, &quot;solution&quot;: null, &quot;tests&quot;: null, &quot;code&quot;: &quot;#include &lt;iostream&gt;\n#include &lt;set&gt;\n#include &lt;vector&gt;\n#include &lt;string&gt;\n#include &lt;algorithm&gt;\nusing namespace std;\n\nint main() {\n    set&lt;int&gt; s{5, 1, 3, 3, 9, 1};\n    cout &lt;&lt; s.size() &lt;&lt; &#x27;:&#x27;;\n    for (int x : s) cout &lt;&lt; &#x27; &#x27; &lt;&lt; x;\n    cout &lt;&lt; &#x27;\\n&#x27;;\n    cout &lt;&lt; *s.lower_bound(4) &lt;&lt; &#x27; &#x27; &lt;&lt; *s.upper_bound(5) &lt;&lt; &#x27; &#x27; &lt;&lt; (s.find(7) == s.end()) &lt;&lt; &#x27;\\n&#x27;;\n    vector&lt;string&gt; names{\&quot;bob\&quot;, \&quot;alice\&quot;, \&quot;carol\&quot;, \&quot;al\&quot;};\n    sort(names.begin(), names.end());\n    for (const auto&amp; n : names) cout &lt;&lt; n &lt;&lt; &#x27; &#x27;;\n    cout &lt;&lt; &#x27;\\n&#x27;;\n}\n&quot;, &quot;expected&quot;: &quot;4: 1 3 5 9\n5 9 1\nal alice bob carol&quot;, &quot;compiler&quot;: null, &quot;stdin&quot;: null}"><div class="ex-label">Predict the output · auto-checked</div><div class="ex-title">std::set, lower_bound and sorted strings</div><div class="ex-prompt"><p>What does this program print? Type the exact output.</p></div><pre class="code ex-code-static"><code><span class="pre">#include &lt;iostream&gt;</span>
+<span class="pre">#include &lt;set&gt;</span>
+<span class="pre">#include &lt;vector&gt;</span>
+<span class="pre">#include &lt;string&gt;</span>
+<span class="pre">#include &lt;algorithm&gt;</span>
+<span class="kw">using</span> <span class="kw">namespace</span> <span class="ty">std</span>;
+
+<span class="kw">int</span> main() {
+    <span class="ty">set</span>&lt;<span class="kw">int</span>&gt; s{<span class="num">5</span>, <span class="num">1</span>, <span class="num">3</span>, <span class="num">3</span>, <span class="num">9</span>, <span class="num">1</span>};
+    <span class="ty">cout</span> &lt;&lt; s.size() &lt;&lt; <span class="str">&#x27;:&#x27;</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> x : s) <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; x;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; *s.lower_bound(<span class="num">4</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; *s.upper_bound(<span class="num">5</span>) &lt;&lt; <span class="str">&#x27; &#x27;</span> &lt;&lt; (s.find(<span class="num">7</span>) == s.end()) &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+    <span class="ty">vector</span>&lt;<span class="ty">string</span>&gt; names{<span class="str">&quot;bob&quot;</span>, <span class="str">&quot;alice&quot;</span>, <span class="str">&quot;carol&quot;</span>, <span class="str">&quot;al&quot;</span>};
+    sort(names.begin(), names.end());
+    <span class="kw">for</span> (<span class="kw">const</span> <span class="kw">auto</span>&amp; n : names) <span class="ty">cout</span> &lt;&lt; n &lt;&lt; <span class="str">&#x27; &#x27;</span>;
+    <span class="ty">cout</span> &lt;&lt; <span class="str">&#x27;\n&#x27;</span>;
+}
+</code></pre><div class="ex-app"></div><div class="ex-answer"><div class="ex-sub">Expected output</div><pre class="code"><code>4: 1 3 5 9
+5 9 1
+al alice bob carol</code></pre><p>A <code>set</code> keeps <strong>unique</strong> keys in sorted order. <code>lower_bound(4)</code> is the first element &gt;= 4 (5); <code>upper_bound(5)</code> is the first element &gt; 5 (9). Strings sort lexicographically: a prefix (<code>al</code>) comes before a longer string that starts with it (<code>alice</code>).</p></div></div></body></html>
